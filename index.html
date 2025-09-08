@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVP Lean Startup | Presentación Innovadora</title>
+    <!-- Usa una tipografía más moderna y profesional -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --bg-dark: #0e1219;
+            --card-bg: #1f2937;
+            --text-light: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .presentation-wrapper {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Contenedor principal de slides con transición suave */
+        .slide-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        /* Estilo de cada diapositiva */
+        .slide {
+            flex-shrink: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Tarjeta de contenido de cada diapositiva */
+        .slide-content {
+            background-color: var(--card-bg);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-top: 8px solid var(--primary-color);
+            max-width: 56rem;
+            width: 100%;
+            max-height: 85vh; /* Altura máxima para permitir scroll sin forzar el tamaño */
+            padding: 3rem;
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+            overflow-y: auto;
+            -ms-overflow-style: none; /* IE y Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+        /* Oculta la barra de desplazamiento en navegadores WebKit */
+        .slide-content::-webkit-scrollbar {
+            display: none;
+        }
+        .slide.active .slide-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Estilos de títulos con gradiente */
+        .slide-content h1, .slide-content h2 {
+            font-weight: 800;
+            background-image: linear-gradient(to right, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Estilo para los cards de características */
+        .feature-card {
+            background-color: #0f172a;
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transform: translateY(20px) scale(0.9);
+            opacity: 0;
+            transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+        }
+        .slide.active .feature-card {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        .slide.active .feature-card:nth-child(1) { transition-delay: 0.1s; }
+        .slide.active .feature-card:nth-child(2) { transition-delay: 0.2s; }
+        .slide.active .feature-card:nth-child(3) { transition-delay: 0.3s; }
+        .slide.active .feature-card:nth-child(4) { transition-delay: 0.4s; }
+
+        /* Estilos para el texto justificado */
+        .justified-text {
+            text-align: justify;
+        }
+
+        /* Estilos para el contenido colapsable */
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease-in-out, padding-top 0.5s ease;
+        }
+        .collapsible-content.expanded {
+            max-height: 1000px; /* Un valor grande para permitir la expansión */
+            padding-top: 1.5rem;
+        }
+        .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+        .expanded .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Barra de progreso */
+        .progress-bar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: #1f2937;
+            z-index: 20;
+        }
+        .progress-bar {
+            height: 100%;
+            background-image: linear-gradient(to right, #60a5fa, #a855f7);
+            transition: width 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Barra de progreso -->
+    <div class="progress-bar-container">
+        <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <!-- Contenedor principal de slides -->
+    <div class="presentation-wrapper">
+        <div id="slides-container" class="slide-container">
+            <!-- Slide 1: Portada -->
+            <div id="slide1" class="slide">
+                <div class="slide-content text-center">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-4">
+                        Innovación Con Clase
+                    </h1>
+                    <p class="text-2xl sm:text-3xl font-bold text-gray-300">
+                        Docente: Wilson Pareja
+                    </p>
+                    <p class="text-xl text-gray-400 mt-2">
+                        Fundación Universitaria Comfamiliar
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 2: El Ciclo del Lean Startup -->
+            <div id="slide2" class="slide">
+                <div class="slide-content text-center">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-8">
+                        El Ciclo del Lean Startup
+                    </h2>
+                    <img src="https://lagrowthmachine.twic.pics/https://lagrowthmachine.com/app/uploads/2023/09/image-2.png" alt="Diagrama del ciclo Lean Startup: Construir, Medir, Aprender" class="rounded-xl shadow-lg w-full max-w-3xl mx-auto">
+                </div>
+            </div>
+            
+            <!-- Slide 3: Definición MVP -->
+            <div id="slide3" class="slide">
+                <div class="slide-content text-left">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-6 text-center">
+                        Producto Mínimo Viable (MVP)
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-4 justified-text">
+                        Un <strong>Producto Mínimo Viable (MVP)</strong> es una versión simple de un producto que contiene solo las funcionalidades clave para satisfacer a los primeros clientes y obtener retroalimentación para el desarrollo futuro.
+                    </p>
+                    <p class="text-xl text-gray-300 justified-text">
+                        Este enfoque permite a los emprendedores probar sus ideas de manera rápida y rentable, minimizando los riesgos y maximizando el aprendizaje.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Las 3 Fases del MVP -->
+            <div id="slide4" class="slide">
+                <div class="slide-content text-center">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-12">
+                        Las 3 Fases del MVP
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                        <div class="feature-card flex flex-col items-center text-center">
+                            <div class="bg-gradient-to-br from-purple-500 to-rose-600 p-4 rounded-full mb-4 shadow-xl">
+                                <svg class="w-9 h-9 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 21.725c-.933.933-2.316.974-3.218.093l-4.14-4.045a2.25 2.25 0 010-3.182l10.9-10.9a2.25 2.25 0 013.182 0l4.14 4.045c.902.902.943 2.285.062 3.218z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12.75 12l2.25 2.25M12.75 12l-2.25 2.25M12.75 12h-2.25M12.75 12v-2.25M12.75 12l-2.25-2.25" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">1. La Hipótesis del Problema</h3>
+                            <p class="text-gray-400 text-sm">Se enfoca en identificar el problema que se busca resolver, no en la solución. Es un paso clave para entender las necesidades reales del mercado.</p>
+                        </div>
+                        <div class="feature-card flex flex-col items-center text-center">
+                            <div class="bg-gradient-to-br from-green-500 to-emerald-600 p-4 rounded-full mb-4 shadow-xl">
+                                <svg class="w-9 h-9 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16 12a4 4 0 11-8 0 4 4 0 018 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 21L15 15" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">2. Mínimo Producto Viable</h3>
+                            <p class="text-gray-400 text-sm">Es la versión más básica del producto que permite a los emprendedores probar una hipótesis sobre el mercado con el mínimo esfuerzo.</p>
+                        </div>
+                        <div class="feature-card flex flex-col items-center text-center">
+                            <div class="bg-gradient-to-br from-orange-500 to-yellow-600 p-4 rounded-full mb-4 shadow-xl">
+                                <svg class="w-9 h-9 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0l-4.5 4.5m4.5-4.5l4.5 4.5" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">3. Retroalimentación Validada</h3>
+                            <p class="text-gray-400 text-sm">Consiste en recopilar datos y aprendizaje del MVP para validar si se debe pivotar, iterar o seguir con la idea inicial.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 5: Fichas de Características Clave -->
+            <div id="slide5" class="slide">
+                <div class="slide-content">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-12 text-center">
+                        Características Clave de un MVP
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="feature-card flex flex-col items-center text-center">
+                            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-full mb-4 shadow-xl">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-9 h-9 text-white"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-3h6M6 12h12" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">Mínimas</h3>
+                            <p class="text-gray-400">Se enfoca en las funcionalidades principales que abordan el problema central.</p>
+                        </div>
+                        <div class="feature-card flex flex-col items-center text-center">
+                            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-full mb-4 shadow-xl">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-9 h-9 text-white"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5M16.5 7.5a1.5 1.5 0 011.5 1.5m-1.5-1.5a1.5 1.5 0 00-1.5 1.5m-1.5-1.5v12a1.5 1.5 0 001.5 1.5m-1.5-13.5h.008v.008h-.008V4.5zM18 12.75h-.008v-.008H18v.008zM18 16.5h-.008v-.008H18v.008zM18 20.25h-.008v-.008H18v.008z" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">Lanzamiento Temprano</h3>
+                            <p class="text-gray-400">Se lanza rápidamente para recopilar comentarios y para iterar.</p>
+                        </div>
+                        <div class="feature-card flex flex-col items-center text-center">
+                            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-full mb-4 shadow-xl">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-9 h-9 text-white"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4-2" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">Rentable</h3>
+                            <p class="text-gray-400">Desarrollado con recursos limitados para reducir el riesgo financiero.</p>
+                        </div>
+                        <div class="feature-card flex flex-col items-center text-center">
+                            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-full mb-4 shadow-xl">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-9 h-9 text-white"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12h-3V9" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3v3" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6" /><path stroke-linecap="round" stroke-linejoin="round" d="M6 12h12" /></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">Escalable</h3>
+                            <p class="text-gray-400">Diseñado para evolucionar según los comentarios y la demanda del mercado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 6: Casos Reales (punto de transición) -->
+            <div id="slide6" class="slide">
+                <div class="slide-content text-center">
+                    <h2 class="text-5xl sm:text-6xl font-extrabold mb-6">
+                        Casos Reales de MVP
+                    </h2>
+                    <p class="text-xl text-gray-300">
+                        A continuación, explora ejemplos de emprendimientos que validaron su idea sin construir el producto final.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Slides de Casos Reales con contenido completo -->
+            <div id="slide7" class="slide">
+                <div class="slide-content text-left">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('dropbox-content')">
+                        <div class="flex items-center">
+                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 8.5L12 12 7.5 8.5 12 5z"></path><path d="M12 12L7.5 15.5 3 12l4.5-3.5z"></path><path d="M12 12L7.5 8.5M12 12l4.5 3.5 4.5-3.5-4.5-3.5z"></path><path d="M16.5 8.5L21 12l-4.5 3.5L12 12z"></path><path d="M12 5l-4.5 3.5"></path><path d="M7.5 15.5L3 12"></path><path d="M12 12v9"></path></svg>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Dropbox</h3>
+                        </div>
+                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </div>
+                    <div id="dropbox-content" class="collapsible-content">
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Dropbox surgió como un cambio de juego al ofrecer una solución simple, confiable y fácil de usar para almacenar y compartir archivos en línea. Esta innovación ha transformado la manera en que individuos y negocios gestionan sus documentos, fotos y otros activos digitales.
+                        </p>
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Una de las características clave que distingue a Dropbox es su integración perfecta con varios dispositivos y sistemas operativos. Ya sea que estés usando un smartphone, una tableta o una computadora, Dropbox asegura que tus archivos siempre estén accesibles. Esta compatibilidad multiplataforma facilita a los usuarios acceder y compartir sus archivos desde cualquier lugar, en cualquier momento.
+                        </p>
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Dropbox también sobresale en facilitar la colaboración. Al permitir que múltiples usuarios accedan y editen archivos compartidos, agiliza el trabajo en equipo y mejora la productividad. Esta característica es particularmente beneficiosa para los negocios que dependen de esfuerzos colaborativos para completar proyectos de manera eficiente.
+                        </p>
+                        <h4 class="text-xl font-bold text-gray-200 mb-2">Seguridad y Confiabilidad</h4>
+                        <p class="text-lg text-gray-300 justified-text">
+                            La plataforma emplea métodos avanzados de encriptación para proteger los datos de los usuarios, asegurando que los archivos estén a salvo de accesos no autorizados. Además, el almacenamiento en la nube confiable de Dropbox significa que los usuarios no tienen que preocuparse por perder sus archivos debido a fallos de hardware u otros problemas técnicos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="slide8" class="slide">
+                <div class="slide-content text-left">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('airbnb-content')">
+                        <div class="flex items-center">
+                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Airbnb</h3>
+                        </div>
+                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </div>
+                    <div id="airbnb-content" class="collapsible-content">
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            En 2007, dos compañeros de cuarto en San Francisco, Brian Chesky y Joe Gebbia, estaban luchando para pagar su alquiler. Para llegar a fin de mes, decidieron convertir su sala de estar en un espacio de alojamiento ofreciendo colchones de aire y desayuno casero a los asistentes de una conferencia de diseño. Esta simple idea marcó el inicio de lo que más tarde se convertiría en Airbnb, un fenómeno global en la industria de la hospitalidad.
+                        </p>
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Chesky y Gebbia notaron que todos los hoteles de la ciudad estaban completamente reservados debido a la conferencia. Vieron una oportunidad para proporcionar una forma alternativa de alojamiento. Crearon un sitio web básico llamado "Air Bed & Breakfast" y listaron su oferta de colchones de aire. Esta versión inicial de Airbnb estaba muy lejos de la plataforma sofisticada que es hoy, pero cumplió su propósito al validar el concepto.
+                        </p>
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Sus primeros huéspedes fueron tres asistentes a la conferencia que estaban dispuestos a pagar por quedarse en colchones de aire en la sala de estar. Este éxito temprano demostró que había un mercado para el alojamiento a corto plazo y asequible en las casas de las personas. Los comentarios de estos usuarios iniciales fueron invaluables, proporcionando ideas que ayudaron a dar forma al desarrollo futuro de la plataforma.
+                        </p>
+                        <h4 class="text-xl font-bold text-gray-200 mb-2">De Colchones de Aire a Alojamiento Global</h4>
+                        <p class="text-lg text-gray-300 justified-text">
+                            Lo que comenzó como una forma de pagar el alquiler evolucionó en una plataforma que ha revolucionado la forma en que las personas viajan y encuentran alojamiento. Hoy en día, Airbnb alberga millones de anuncios en todo el mundo, que van desde habitaciones individuales hasta casas enteras, e incluso propiedades únicas como casas en los árboles y castillos. El viaje desde alquilar colchones de aire hasta convertirse en un líder global en la industria de la hospitalidad es un testimonio del poder de comenzar pequeño e iterar basado en los comentarios de los usuarios.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="slide9" class="slide">
+                <div class="slide-content text-left">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('zappos-content')">
+                        <div class="flex items-center">
+                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10l-4.29-4.29a1 1 0 00-1.42 0L7 10"></path><path d="M10 16.5l2-2 2 2"></path><path d="M5 22h14a2 2 0 002-2V4a2 2 0 00-2-2H5a2 2 0 00-2 2v16a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Zappos</h3>
+                        </div>
+                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </div>
+                    <div id="zappos-content" class="collapsible-content">
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            En los primeros días del comercio electrónico, vender zapatos en línea parecía una empresa arriesgada. El desafío era claro: ¿cómo se podría convencer a los clientes de comprar zapatos sin probárselos primero? Esta fue la pregunta que Nick Swinmurn, el fundador de Zappos, se propuso responder con un Producto Mínimo Viable (MVP) simple pero efectivo.
+                        </p>
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            En lugar de invertir fuertemente en inventario y una plataforma de comercio electrónico sofisticada, Swinmurn adoptó un enfoque ágil. Visitó tiendas de zapatos locales, tomó fotos de su inventario y publicó estas imágenes en un sitio web básico. Cuando un cliente realizaba un pedido, él volvía a la tienda, compraba los zapatos a precio de venta al público y se los enviaba al cliente. Este método le permitió probar la demanda del mercado para la venta de zapatos en línea sin costos iniciales significativos.
+                        </p>
+                        <h4 class="text-xl font-bold text-gray-200 mb-2">Retroalimentación del Cliente e Iteración</h4>
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Al interactuar directamente con los clientes y cumplir los pedidos manualmente, Swinmurn recopiló comentarios invaluables. Esta retroalimentación le ayudó a entender las preferencias de los clientes, los puntos de dolor y la viabilidad general del modelo de negocio. También proporcionó información sobre la logística de envío y manejo de devoluciones, que son cruciales para un minorista de zapatos en línea.
+                        </p>
+                        <h4 class="text-xl font-bold text-gray-200 mb-2">Escalando el Negocio</h4>
+                        <p class="text-lg text-gray-300 justified-text">
+                            Una vez que el concepto fue validado, Zappos comenzó a escalar. Invirtieron en una plataforma de comercio electrónico más robusta, construyeron relaciones con fabricantes de zapatos y desarrollaron un sistema logístico integral. El enfoque inicial del MVP no solo minimizó el riesgo, sino que también sentó una base sólida para el crecimiento futuro.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="slide10" class="slide">
+                <div class="slide-content text-left">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('instagram-content')">
+                        <div class="flex items-center">
+                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path><line x1="18" y1="2" x2="22" y2="6"></line></svg>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Instagram</h3>
+                        </div>
+                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </div>
+                    <div id="instagram-content" class="collapsible-content">
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Instagram, una de las plataformas de redes sociales más populares hoy en día, no comenzó como la aplicación para compartir fotos que conocemos y amamos. Su viaje comenzó con un concepto diferente llamado Burbn, una aplicación de check-in basada en la ubicación con elementos de juego. La transformación de Burbn a Instagram es un ejemplo fascinante de cómo un cambio de rumbo puede llevar a un éxito monumental.
+                        </p>
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Burbn fue desarrollado inicialmente por Kevin Systrom y Mike Krieger. La aplicación permitía a los usuarios registrarse en ubicaciones, hacer planes para futuros check-ins, ganar puntos por pasar el rato con amigos y publicar fotos de sus encuentros. A pesar de sus características innovadoras, Burbn luchó por ganar tracción en un mercado ya saturado con aplicaciones similares.
+                        </p>
+                        <h4 class="text-xl font-bold text-gray-200 mb-2">Identificando el Valor Central</h4>
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Al darse cuenta de que Burbn estaba demasiado lleno de funciones, Systrom y Krieger decidieron analizar el comportamiento de los usuarios. Descubrieron que la función de compartir fotos era el aspecto más popular de la aplicación. Este insight los llevó a eliminar todas las demás funcionalidades y centrarse únicamente en compartir fotos.
+                        </p>
+                        <h4 class="text-xl font-bold text-gray-200 mb-2">El Cambio a Instagram</h4>
+                        <p class="text-lg text-gray-300 justified-text">
+                            Con un enfoque claro, el equipo rebautizó Burbn como Instagram, un nombre derivado de las palabras "instantáneo" y "telegrama." La nueva aplicación permitía a los usuarios tomar fotos, aplicar filtros y compartirlas al instante. Esta simplicidad y enfoque en el contenido visual resonó con los usuarios, lo que llevó a un rápido crecimiento.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="slide11" class="slide">
+                <div class="slide-content text-left">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('spotify-content')">
+                        <div class="flex items-center">
+                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M8 12a4 4 0 108 0 4 4 0 00-8 0z"></path><path d="M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Spotify</h3>
+                        </div>
+                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </div>
+                    <div id="spotify-content" class="collapsible-content">
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Spotify comenzó su viaje como una idea simple pero revolucionaria: proporcionar una experiencia de transmisión de música sin interrupciones. El prototipo inicial era una aplicación de escritorio que permitía a los usuarios transmitir música al instante, sin necesidad de descargas ni almacenamiento en búfer. Esta versión temprana se desarrolló para probar la funcionalidad central y la experiencia del usuario, centrándose en las características esenciales que diferenciarían a Spotify de otros servicios de música.
+                        </p>
+                        <h4 class="text-xl font-bold text-gray-200 mb-2">Retroalimentación del Usuario e Iteración</h4>
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Los primeros usuarios del prototipo de Spotify proporcionaron retroalimentación valiosa que ayudó a dar forma al producto final. El equipo de desarrollo prestó mucha atención a las sugerencias y puntos de dolor de los usuarios, iterando en el diseño y la funcionalidad para mejorar la experiencia general. Este proceso iterativo fue esencial para refinar el servicio y asegurar que cumpliera con las necesidades de su audiencia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="slide12" class="slide">
+                <div class="slide-content text-left">
+                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('uber-content')">
+                        <div class="flex items-center">
+                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M12 11.25a3 3 0 100 6 3 3 0 000-6z"></path><path d="M12 11.25a3 3 0 100 6 3 3 0 000-6z"></path></svg>
+                            </div>
+                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Uber</h3>
+                        </div>
+                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+                    </div>
+                    <div id="uber-content" class="collapsible-content">
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            Uber revolucionó la industria del transporte al hacer que la solicitud de viajes fuera más accesible y conveniente. Inicialmente lanzada en 2009 como UberCab, la plataforma tenía como objetivo conectar a los pasajeros con los conductores a través de una simple aplicación móvil, eliminando la necesidad de los servicios de taxi tradicionales. Este enfoque innovador rápidamente ganó tracción, transformando la forma en que las personas se desplazan en áreas urbanas.
+                        </p>
+                        <h4 class="text-xl font-bold text-gray-200 mb-2">Características Principales</h4>
+                        <p class="text-lg text-gray-300 mb-4 justified-text">
+                            El MVP incluía características esenciales como el seguimiento de ubicación basado en GPS, la estimación de tarifas y un sistema de calificación tanto para conductores como para pasajeros. Estas características abordaban puntos de dolor clave en la industria de taxis tradicional, como precios impredecibles y calidad de servicio inconsistente. Al centrarse en estas funcionalidades principales, Uber pudo ofrecer una experiencia de usuario fluida desde el principio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conclusiones -->
+            <div id="slide13" class="slide">
+                <div class="slide-content text-left">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-6 text-center">
+                        Conclusiones: Lecciones de MVPs Exitosos
+                    </h2>
+                    <div class="text-lg text-gray-300">
+                        <ul class="list-disc list-inside space-y-3 mb-4">
+                            <li><strong>Enfocarse en un Problema Real:</strong> Los productos más impactantes resuelven un punto de dolor específico.</li>
+                            <li><strong>Desarrollo Iterativo:</strong> El producto se mejora continuamente con los comentarios de los usuarios.</li>
+                            <li><strong>Enfoque Lean:</strong> Los MVPs están diseñados para probar hipótesis con una inversión mínima.</li>
+                            <li><strong>Propuesta de Valor Clara:</strong> El producto debe comunicar sus beneficios y características únicas.</li>
+                            <li><strong>Escalabilidad:</strong> Un MVP debe construirse pensando en el crecimiento y la evolución futura.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 14: Taller con el formato original -->
+            <div id="slide14" class="slide">
+                <div class="slide-content text-left">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-6 text-center">
+                        Taller: De la Idea al MVP en una Tarde
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-4 justified-text">
+                        El objetivo es que cada equipo construya y pruebe un MVP de baja fidelidad en tiempo real.
+                    </p>
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-200 mb-2">Fase 1: La Hipótesis del Problema</h3>
+                            <p class="text-gray-300 mb-2 justified-text">
+                                Cada equipo debe definir su <strong>"Hipótesis del Problema"</strong> en una sola frase. Es crucial que se enfoquen en el problema y no en la solución.
+                            </p>
+                            <p class="text-gray-300 mb-2 italic">
+                                Ejemplo: "Creemos que los <strong>diseñadores gráficos freelance</strong> tienen el problema de <strong>demoras en los pagos</strong> porque los clientes no usan métodos de pago digitales."
+                            </p>
+                            <p class="text-gray-300 justified-text">
+                                <strong>Ten en cuenta:</strong> El problema debe ser <strong>claro, específico y medible</strong>. Deben enfocarse en un <strong>público objetivo</strong> y en un <strong>dolor</strong> real.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-200 mb-2">Fase 2: Prototipo de Baja Fidelidad</h3>
+                            <p class="text-gray-300 mb-2 justified-text">
+                                Los equipos deben crear un prototipo de su MVP con materiales simples. La regla de oro es <strong>probar, no construir</strong>.
+                            </p>
+                            <p class="text-gray-300 justified-text">
+                                <strong>Materiales:</strong> Cartón, plastilina, LEGO, papel, post-its, o una serie de diapositivas digitales.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-200 mb-2">Fase 3: Sesión de Prueba y Retroalimentación</h3>
+                            <p class="text-gray-300 justified-text">
+                                Cada equipo presentará su MVP de baja fidelidad a otro grupo para recibir comentarios. Se enfocarán en qué fue lo más útil y qué cambiarían.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 15: Ponerse en sus Zapatos (MOVIDO) -->
+            <div id="slide15" class="slide">
+                <div class="slide-content text-center">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-8">
+                        Ponerse en sus Zapatos
+                    </h2>
+                    <img src="https://designthinking.gal/wp-content/uploads/2017/10/ponerse-en-sus-zapatos-1.jpg" alt="Ponerse en los zapatos del usuario" class="rounded-xl shadow-lg w-full max-w-2xl mx-auto">
+                    <p class="text-xl text-gray-400 mt-6 font-semibold">
+                        La empatía es el punto de partida para cualquier innovación exitosa.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Enlace a la herramienta -->
+            <div id="slide16" class="slide">
+                <div class="slide-content text-center">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-6">
+                        Pasa a la Acción
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                        Es el momento de poner en práctica lo aprendido. Usa nuestra herramienta interactiva para construir el mapa de empatía de tu equipo.
+                    </p>
+                    <a href="https://innovacion-con-clase.github.io/mapa-de-empatia/" target="_blank" class="inline-block px-10 py-5 rounded-full font-bold text-white transition-all duration-300 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 transform hover:scale-105 shadow-lg">
+                        Abrir la Herramienta
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controles de navegación -->
+    <div class="fixed bottom-8 left-1/2 -translate-x-1/2 flex space-x-6 z-30">
+        <button id="prevBtn" class="bg-gray-700 text-white p-4 rounded-full shadow-lg hover:bg-gray-600 transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-7 h-7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+        </button>
+        <button id="nextBtn" class="bg-gray-700 text-white p-4 rounded-full shadow-lg hover:bg-gray-600 transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-7 h-7">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slidesContainer = document.getElementById('slides-container');
+            const allSlides = Array.from(document.querySelectorAll('.slide'));
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressBar = document.getElementById('progressBar');
+            let currentSlideIndex = 0;
+
+            const slideObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    } else {
+                        entry.target.classList.remove('active');
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            allSlides.forEach(slide => {
+                slideObserver.observe(slide);
+            });
+
+            function updatePresentation() {
+                slidesContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+                updateButtons();
+                updateProgressBar();
+            }
+            
+            function updateButtons() {
+                prevBtn.disabled = currentSlideIndex === 0;
+                nextBtn.disabled = currentSlideIndex === allSlides.length - 1;
+            }
+            
+            function updateProgressBar() {
+                const progress = (currentSlideIndex / (allSlides.length - 1)) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+
+            function navigateTo(index) {
+                if (index >= 0 && index < allSlides.length) {
+                    currentSlideIndex = index;
+                    updatePresentation();
+                }
+            }
+
+            // Función para alternar el contenido colapsable
+            window.toggleCollapsible = (id) => {
+                const content = document.getElementById(id);
+                content.classList.toggle('expanded');
+            };
+
+            // Navegación con los botones
+            prevBtn.addEventListener('click', () => {
+                if (currentSlideIndex > 0) {
+                    navigateTo(currentSlideIndex - 1);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlideIndex < allSlides.length - 1) {
+                    navigateTo(currentSlideIndex + 1);
+                }
+            });
+
+            // Navegación con las teclas
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    navigateTo(currentSlideIndex + 1);
+                } else if (e.key === 'ArrowLeft') {
+                    navigateTo(currentSlideIndex - 1);
+                }
+            });
+
+            // Inicializar la presentación en la carga
+            navigateTo(0);
+        });
+    </script>
+</body>
+</html>
