@@ -3,45 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MVP Lean Startup | Presentación Innovadora</title>
-    <!-- Usa una tipografía más moderna y profesional -->
+    <title>MVP Lean Startup | Innovación Con Clase - Docente Wilson Pareja</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
         :root {
             --primary-color: #6366f1;
             --secondary-color: #8b5cf6;
-            --bg-dark: #0e1219;
-            --card-bg: #1f2937;
-            --text-light: #e2e8f0;
+            --accent-cyan: #06b6d4;
+            --bg-dark: #090d16;
+            --card-bg: #151e2e;
+            --card-inner: #0f172a;
+            --text-light: #f1f5f9;
             --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: var(--bg-dark);
+            background: radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.14) 0%, transparent 45%),
+                        var(--bg-dark);
             color: var(--text-light);
             overflow: hidden;
             display: flex;
             flex-direction: column;
             align-items: center;
+            user-select: none;
         }
-        
+
         .presentation-wrapper {
             width: 100vw;
             height: 100vh;
             display: flex;
             overflow: hidden;
+            position: relative;
         }
 
-        /* Contenedor principal de slides con transición suave */
+        /* Contenedor principal de slides con transición fluida */
         .slide-container {
             display: flex;
             width: 100%;
             height: 100%;
-            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         /* Estilo de cada diapositiva */
@@ -52,100 +62,107 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 2rem;
-            text-align: center;
+            padding: 3.5rem 1.5rem 5.5rem 1.5rem;
         }
 
         /* Tarjeta de contenido de cada diapositiva */
         .slide-content {
-            background-color: var(--card-bg);
+            background: rgba(21, 30, 46, 0.92);
+            backdrop-filter: blur(16px);
             border-radius: 1.5rem;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            border-top: 8px solid var(--primary-color);
-            max-width: 56rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.07);
+            border-top: 6px solid var(--primary-color);
+            max-width: 68rem;
             width: 100%;
-            max-height: 85vh; /* Altura máxima para permitir scroll sin forzar el tamaño */
-            padding: 3rem;
-            transform: scale(0.95);
+            max-height: 82vh;
+            padding: 2.25rem 2.75rem;
+            transform: scale(0.96) translateY(10px);
             opacity: 0;
-            transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+            transition: transform 0.45s ease-out, opacity 0.45s ease-out;
             overflow-y: auto;
-            -ms-overflow-style: none; /* IE y Edge */
-            scrollbar-width: none; /* Firefox */
+            scrollbar-width: thin;
+            scrollbar-color: #334155 transparent;
         }
-        /* Oculta la barra de desplazamiento en navegadores WebKit */
+
         .slide-content::-webkit-scrollbar {
-            display: none;
+            width: 6px;
         }
+        .slide-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .slide-content::-webkit-scrollbar-thumb {
+            background-color: #334155;
+            border-radius: 9999px;
+        }
+
         .slide.active .slide-content {
-            transform: scale(1);
+            transform: scale(1) translateY(0);
             opacity: 1;
         }
 
-        /* Estilos de títulos con gradiente */
-        .slide-content h1, .slide-content h2 {
+        /* Títulos con gradiente */
+        .gradient-title {
             font-weight: 800;
-            background-image: linear-gradient(to right, #60a5fa, #a855f7);
+            background-image: linear-gradient(135deg, #60a5fa 0%, #a855f7 55%, #ec4899 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
         }
 
-        /* Estilo para los cards de características */
+        /* Cards de características y anatomía */
         .feature-card {
-            background-color: #0f172a;
-            border-radius: 1.5rem;
-            padding: 2.5rem;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-            transform: translateY(20px) scale(0.9);
+            background-color: var(--card-inner);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            transform: translateY(16px);
             opacity: 0;
-            transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+            transition: transform 0.5s ease-out, opacity 0.5s ease-out, border-color 0.25s ease;
+        }
+        .feature-card:hover {
+            border-color: rgba(99, 102, 241, 0.45);
         }
         .slide.active .feature-card {
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
             opacity: 1;
         }
-        .slide.active .feature-card:nth-child(1) { transition-delay: 0.1s; }
-        .slide.active .feature-card:nth-child(2) { transition-delay: 0.2s; }
-        .slide.active .feature-card:nth-child(3) { transition-delay: 0.3s; }
-        .slide.active .feature-card:nth-child(4) { transition-delay: 0.4s; }
+        .slide.active .feature-card:nth-child(1) { transition-delay: 0.08s; }
+        .slide.active .feature-card:nth-child(2) { transition-delay: 0.16s; }
+        .slide.active .feature-card:nth-child(3) { transition-delay: 0.24s; }
+        .slide.active .feature-card:nth-child(4) { transition-delay: 0.32s; }
 
-        /* Estilos para el texto justificado */
-        .justified-text {
-            text-align: justify;
-        }
-
-        /* Estilos para el contenido colapsable */
-        .collapsible-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.7s ease-in-out, padding-top 0.5s ease;
-        }
-        .collapsible-content.expanded {
-            max-height: 1000px; /* Un valor grande para permitir la expansión */
-            padding-top: 1.5rem;
-        }
-        .toggle-icon {
-            transition: transform 0.3s ease;
-        }
-        .expanded .toggle-icon {
-            transform: rotate(180deg);
-        }
-
-        /* Barra de progreso */
+        /* Barra de progreso superior */
         .progress-bar-container {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 8px;
-            background-color: #1f2937;
-            z-index: 20;
+            height: 6px;
+            background-color: #1e293b;
+            z-index: 40;
         }
         .progress-bar {
             height: 100%;
-            background-image: linear-gradient(to right, #60a5fa, #a855f7);
-            transition: width 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background-image: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+            transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Nodos interactivos del ciclo Lean Startup */
+        .cycle-node {
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .cycle-node:hover {
+            filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.6));
+        }
+
+        /* Animación suave de pulso */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+        }
+        .pulse-badge {
+            animation: pulseGlow 2.5s infinite;
         }
     </style>
 </head>
@@ -156,475 +173,1938 @@
         <div id="progressBar" class="progress-bar"></div>
     </div>
 
-    <!-- Contenedor principal de slides -->
-    <div class="presentation-wrapper">
-        <div id="slides-container" class="slide-container">
-            <!-- Slide 1: Portada -->
-            <div id="slide1" class="slide">
-                <div class="slide-content text-center">
-                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-4">
-                        Innovación Con Clase
-                    </h1>
-                    <p class="text-2xl sm:text-3xl font-bold text-gray-300">
-                        Docente: Wilson Pareja
-                    </p>
-                    <p class="text-xl text-gray-400 mt-2">
-                        Fundación Universitaria Comfamiliar
-                    </p>
-                </div>
-            </div>
+    <!-- Barra superior de estado académico -->
+    <header class="fixed top-3 left-0 right-0 px-6 flex justify-between items-center z-30 pointer-events-none">
+        <div class="flex items-center space-x-3 bg-slate-900/80 backdrop-blur-md border border-slate-700/60 px-4 py-1.5 rounded-full pointer-events-auto">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
+            <span class="text-xs font-semibold tracking-wider uppercase text-slate-300">Innovación Con Clase · Comfamiliar</span>
+        </div>
 
-            <!-- Slide 2: El Ciclo del Lean Startup -->
-            <div id="slide2" class="slide">
-                <div class="slide-content text-center">
-                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-8">
-                        El Ciclo del Lean Startup
-                    </h2>
-                    <img src="https://lagrowthmachine.twic.pics/https://lagrowthmachine.com/app/uploads/2023/09/image-2.png" alt="Diagrama del ciclo Lean Startup: Construir, Medir, Aprender" class="rounded-xl shadow-lg w-full max-w-3xl mx-auto">
-                </div>
+        <div class="flex items-center space-x-2 pointer-events-auto">
+            <button id="indexBtn" onclick="toggleIndexModal()" class="bg-slate-900/85 hover:bg-slate-800 text-slate-200 border border-slate-700/70 px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1.5 transition" title="Índice de Diapositivas (Tecla M)">
+                <svg class="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+                </svg>
+                <span>Índice</span>
+            </button>
+            <div id="slideCounter" class="bg-slate-900/85 border border-slate-700/70 px-3.5 py-1.5 rounded-full text-xs font-bold text-indigo-300">
+                1 / 15
             </div>
-            
-            <!-- Slide 3: Definición MVP -->
-            <div id="slide3" class="slide">
-                <div class="slide-content text-left">
-                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-6 text-center">
-                        Producto Mínimo Viable (MVP)
-                    </h2>
-                    <p class="text-xl text-gray-300 mb-4 justified-text">
-                        Un <strong>Producto Mínimo Viable (MVP)</strong> es una versión simple de un producto que contiene solo las funcionalidades clave para satisfacer a los primeros clientes y obtener retroalimentación para el desarrollo futuro.
-                    </p>
-                    <p class="text-xl text-gray-300 justified-text">
-                        Este enfoque permite a los emprendedores probar sus ideas de manera rápida y rentable, minimizando los riesgos y maximizando el aprendizaje.
-                    </p>
-                </div>
-            </div>
-            
-            <!-- Slide 4: Las 3 Fases del MVP -->
-            <div id="slide4" class="slide">
-                <div class="slide-content text-center">
-                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-12">
-                        Las 3 Fases del MVP
-                    </h2>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-                        <div class="feature-card flex flex-col items-center text-center">
-                            <div class="bg-gradient-to-br from-purple-500 to-rose-600 p-4 rounded-full mb-4 shadow-xl">
-                                <svg class="w-9 h-9 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 21.725c-.933.933-2.316.974-3.218.093l-4.14-4.045a2.25 2.25 0 010-3.182l10.9-10.9a2.25 2.25 0 013.182 0l4.14 4.045c.902.902.943 2.285.062 3.218z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12.75 12l2.25 2.25M12.75 12l-2.25 2.25M12.75 12h-2.25M12.75 12v-2.25M12.75 12l-2.25-2.25" /></svg>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">1. La Hipótesis del Problema</h3>
-                            <p class="text-gray-400 text-sm">Se enfoca en identificar el problema que se busca resolver, no en la solución. Es un paso clave para entender las necesidades reales del mercado.</p>
-                        </div>
-                        <div class="feature-card flex flex-col items-center text-center">
-                            <div class="bg-gradient-to-br from-green-500 to-emerald-600 p-4 rounded-full mb-4 shadow-xl">
-                                <svg class="w-9 h-9 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16 12a4 4 0 11-8 0 4 4 0 018 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 21L15 15" /></svg>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">2. Mínimo Producto Viable</h3>
-                            <p class="text-gray-400 text-sm">Es la versión más básica del producto que permite a los emprendedores probar una hipótesis sobre el mercado con el mínimo esfuerzo.</p>
-                        </div>
-                        <div class="feature-card flex flex-col items-center text-center">
-                            <div class="bg-gradient-to-br from-orange-500 to-yellow-600 p-4 rounded-full mb-4 shadow-xl">
-                                <svg class="w-9 h-9 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0l-4.5 4.5m4.5-4.5l4.5 4.5" /></svg>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">3. Retroalimentación Validada</h3>
-                            <p class="text-gray-400 text-sm">Consiste en recopilar datos y aprendizaje del MVP para validar si se debe pivotar, iterar o seguir con la idea inicial.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Slide 5: Fichas de Características Clave -->
-            <div id="slide5" class="slide">
-                <div class="slide-content">
-                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-12 text-center">
-                        Características Clave de un MVP
-                    </h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div class="feature-card flex flex-col items-center text-center">
-                            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-full mb-4 shadow-xl">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-9 h-9 text-white"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-3h6M6 12h12" /></svg>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">Mínimas</h3>
-                            <p class="text-gray-400">Se enfoca en las funcionalidades principales que abordan el problema central.</p>
-                        </div>
-                        <div class="feature-card flex flex-col items-center text-center">
-                            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-full mb-4 shadow-xl">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-9 h-9 text-white"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5M16.5 7.5a1.5 1.5 0 011.5 1.5m-1.5-1.5a1.5 1.5 0 00-1.5 1.5m-1.5-1.5v12a1.5 1.5 0 001.5 1.5m-1.5-13.5h.008v.008h-.008V4.5zM18 12.75h-.008v-.008H18v.008zM18 16.5h-.008v-.008H18v.008zM18 20.25h-.008v-.008H18v.008z" /></svg>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">Lanzamiento Temprano</h3>
-                            <p class="text-gray-400">Se lanza rápidamente para recopilar comentarios y para iterar.</p>
-                        </div>
-                        <div class="feature-card flex flex-col items-center text-center">
-                            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-full mb-4 shadow-xl">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-9 h-9 text-white"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4-2" /></svg>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">Rentable</h3>
-                            <p class="text-gray-400">Desarrollado con recursos limitados para reducir el riesgo financiero.</p>
-                        </div>
-                        <div class="feature-card flex flex-col items-center text-center">
-                            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-4 rounded-full mb-4 shadow-xl">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-9 h-9 text-white"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12h-3V9" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3v3" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6" /><path stroke-linecap="round" stroke-linejoin="round" d="M6 12h12" /></svg>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-2 text-indigo-400">Escalable</h3>
-                            <p class="text-gray-400">Diseñado para evolucionar según los comentarios y la demanda del mercado.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Slide 6: Casos Reales (punto de transición) -->
-            <div id="slide6" class="slide">
-                <div class="slide-content text-center">
-                    <h2 class="text-5xl sm:text-6xl font-extrabold mb-6">
-                        Casos Reales de MVP
-                    </h2>
-                    <p class="text-xl text-gray-300">
-                        A continuación, explora ejemplos de emprendimientos que validaron su idea sin construir el producto final.
-                    </p>
-                </div>
-            </div>
-            
-            <!-- Slides de Casos Reales con contenido completo -->
-            <div id="slide7" class="slide">
-                <div class="slide-content text-left">
-                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('dropbox-content')">
-                        <div class="flex items-center">
-                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 8.5L12 12 7.5 8.5 12 5z"></path><path d="M12 12L7.5 15.5 3 12l4.5-3.5z"></path><path d="M12 12L7.5 8.5M12 12l4.5 3.5 4.5-3.5-4.5-3.5z"></path><path d="M16.5 8.5L21 12l-4.5 3.5L12 12z"></path><path d="M12 5l-4.5 3.5"></path><path d="M7.5 15.5L3 12"></path><path d="M12 12v9"></path></svg>
-                            </div>
-                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Dropbox</h3>
-                        </div>
-                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-                    </div>
-                    <div id="dropbox-content" class="collapsible-content">
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Dropbox surgió como un cambio de juego al ofrecer una solución simple, confiable y fácil de usar para almacenar y compartir archivos en línea. Esta innovación ha transformado la manera en que individuos y negocios gestionan sus documentos, fotos y otros activos digitales.
-                        </p>
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Una de las características clave que distingue a Dropbox es su integración perfecta con varios dispositivos y sistemas operativos. Ya sea que estés usando un smartphone, una tableta o una computadora, Dropbox asegura que tus archivos siempre estén accesibles. Esta compatibilidad multiplataforma facilita a los usuarios acceder y compartir sus archivos desde cualquier lugar, en cualquier momento.
-                        </p>
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Dropbox también sobresale en facilitar la colaboración. Al permitir que múltiples usuarios accedan y editen archivos compartidos, agiliza el trabajo en equipo y mejora la productividad. Esta característica es particularmente beneficiosa para los negocios que dependen de esfuerzos colaborativos para completar proyectos de manera eficiente.
-                        </p>
-                        <h4 class="text-xl font-bold text-gray-200 mb-2">Seguridad y Confiabilidad</h4>
-                        <p class="text-lg text-gray-300 justified-text">
-                            La plataforma emplea métodos avanzados de encriptación para proteger los datos de los usuarios, asegurando que los archivos estén a salvo de accesos no autorizados. Además, el almacenamiento en la nube confiable de Dropbox significa que los usuarios no tienen que preocuparse por perder sus archivos debido a fallos de hardware u otros problemas técnicos.
-                        </p>
-                    </div>
-                </div>
-            </div>
+            <button id="fullscreenBtn" onclick="toggleFullScreen()" class="bg-slate-900/85 hover:bg-slate-800 text-slate-200 border border-slate-700/70 p-1.5 rounded-full transition" title="Pantalla Completa (Tecla F)">
+                <svg class="w-4 h-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+            </button>
+        </div>
+    </header>
 
-            <div id="slide8" class="slide">
-                <div class="slide-content text-left">
-                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('airbnb-content')">
-                        <div class="flex items-center">
-                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                            </div>
-                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Airbnb</h3>
-                        </div>
-                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-                    </div>
-                    <div id="airbnb-content" class="collapsible-content">
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            En 2007, dos compañeros de cuarto en San Francisco, Brian Chesky y Joe Gebbia, estaban luchando para pagar su alquiler. Para llegar a fin de mes, decidieron convertir su sala de estar en un espacio de alojamiento ofreciendo colchones de aire y desayuno casero a los asistentes de una conferencia de diseño. Esta simple idea marcó el inicio de lo que más tarde se convertiría en Airbnb, un fenómeno global en la industria de la hospitalidad.
-                        </p>
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Chesky y Gebbia notaron que todos los hoteles de la ciudad estaban completamente reservados debido a la conferencia. Vieron una oportunidad para proporcionar una forma alternativa de alojamiento. Crearon un sitio web básico llamado "Air Bed & Breakfast" y listaron su oferta de colchones de aire. Esta versión inicial de Airbnb estaba muy lejos de la plataforma sofisticada que es hoy, pero cumplió su propósito al validar el concepto.
-                        </p>
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Sus primeros huéspedes fueron tres asistentes a la conferencia que estaban dispuestos a pagar por quedarse en colchones de aire en la sala de estar. Este éxito temprano demostró que había un mercado para el alojamiento a corto plazo y asequible en las casas de las personas. Los comentarios de estos usuarios iniciales fueron invaluables, proporcionando ideas que ayudaron a dar forma al desarrollo futuro de la plataforma.
-                        </p>
-                        <h4 class="text-xl font-bold text-gray-200 mb-2">De Colchones de Aire a Alojamiento Global</h4>
-                        <p class="text-lg text-gray-300 justified-text">
-                            Lo que comenzó como una forma de pagar el alquiler evolucionó en una plataforma que ha revolucionado la forma en que las personas viajan y encuentran alojamiento. Hoy en día, Airbnb alberga millones de anuncios en todo el mundo, que van desde habitaciones individuales hasta casas enteras, e incluso propiedades únicas como casas en los árboles y castillos. El viaje desde alquilar colchones de aire hasta convertirse en un líder global en la industria de la hospitalidad es un testimonio del poder de comenzar pequeño e iterar basado en los comentarios de los usuarios.
-                        </p>
-                    </div>
-                </div>
+    <!-- Modal de Índice Rápido -->
+    <div id="indexModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-800">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                    Mapa de Navegación de la Clase
+                </h3>
+                <button onclick="toggleIndexModal()" class="text-slate-400 hover:text-white p-1">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
             </div>
-            
-            <div id="slide9" class="slide">
-                <div class="slide-content text-left">
-                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('zappos-content')">
-                        <div class="flex items-center">
-                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10l-4.29-4.29a1 1 0 00-1.42 0L7 10"></path><path d="M10 16.5l2-2 2 2"></path><path d="M5 22h14a2 2 0 002-2V4a2 2 0 00-2-2H5a2 2 0 00-2 2v16a2 2 0 002 2z"></path></svg>
-                            </div>
-                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Zappos</h3>
-                        </div>
-                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-                    </div>
-                    <div id="zappos-content" class="collapsible-content">
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            En los primeros días del comercio electrónico, vender zapatos en línea parecía una empresa arriesgada. El desafío era claro: ¿cómo se podría convencer a los clientes de comprar zapatos sin probárselos primero? Esta fue la pregunta que Nick Swinmurn, el fundador de Zappos, se propuso responder con un Producto Mínimo Viable (MVP) simple pero efectivo.
-                        </p>
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            En lugar de invertir fuertemente en inventario y una plataforma de comercio electrónico sofisticada, Swinmurn adoptó un enfoque ágil. Visitó tiendas de zapatos locales, tomó fotos de su inventario y publicó estas imágenes en un sitio web básico. Cuando un cliente realizaba un pedido, él volvía a la tienda, compraba los zapatos a precio de venta al público y se los enviaba al cliente. Este método le permitió probar la demanda del mercado para la venta de zapatos en línea sin costos iniciales significativos.
-                        </p>
-                        <h4 class="text-xl font-bold text-gray-200 mb-2">Retroalimentación del Cliente e Iteración</h4>
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Al interactuar directamente con los clientes y cumplir los pedidos manualmente, Swinmurn recopiló comentarios invaluables. Esta retroalimentación le ayudó a entender las preferencias de los clientes, los puntos de dolor y la viabilidad general del modelo de negocio. También proporcionó información sobre la logística de envío y manejo de devoluciones, que son cruciales para un minorista de zapatos en línea.
-                        </p>
-                        <h4 class="text-xl font-bold text-gray-200 mb-2">Escalando el Negocio</h4>
-                        <p class="text-lg text-gray-300 justified-text">
-                            Una vez que el concepto fue validado, Zappos comenzó a escalar. Invirtieron en una plataforma de comercio electrónico más robusta, construyeron relaciones con fabricantes de zapatos y desarrollaron un sistema logístico integral. El enfoque inicial del MVP no solo minimizó el riesgo, sino que también sentó una base sólida para el crecimiento futuro.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div id="slide10" class="slide">
-                <div class="slide-content text-left">
-                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('instagram-content')">
-                        <div class="flex items-center">
-                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path><line x1="18" y1="2" x2="22" y2="6"></line></svg>
-                            </div>
-                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Instagram</h3>
-                        </div>
-                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-                    </div>
-                    <div id="instagram-content" class="collapsible-content">
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Instagram, una de las plataformas de redes sociales más populares hoy en día, no comenzó como la aplicación para compartir fotos que conocemos y amamos. Su viaje comenzó con un concepto diferente llamado Burbn, una aplicación de check-in basada en la ubicación con elementos de juego. La transformación de Burbn a Instagram es un ejemplo fascinante de cómo un cambio de rumbo puede llevar a un éxito monumental.
-                        </p>
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Burbn fue desarrollado inicialmente por Kevin Systrom y Mike Krieger. La aplicación permitía a los usuarios registrarse en ubicaciones, hacer planes para futuros check-ins, ganar puntos por pasar el rato con amigos y publicar fotos de sus encuentros. A pesar de sus características innovadoras, Burbn luchó por ganar tracción en un mercado ya saturado con aplicaciones similares.
-                        </p>
-                        <h4 class="text-xl font-bold text-gray-200 mb-2">Identificando el Valor Central</h4>
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Al darse cuenta de que Burbn estaba demasiado lleno de funciones, Systrom y Krieger decidieron analizar el comportamiento de los usuarios. Descubrieron que la función de compartir fotos era el aspecto más popular de la aplicación. Este insight los llevó a eliminar todas las demás funcionalidades y centrarse únicamente en compartir fotos.
-                        </p>
-                        <h4 class="text-xl font-bold text-gray-200 mb-2">El Cambio a Instagram</h4>
-                        <p class="text-lg text-gray-300 justified-text">
-                            Con un enfoque claro, el equipo rebautizó Burbn como Instagram, un nombre derivado de las palabras "instantáneo" y "telegrama." La nueva aplicación permitía a los usuarios tomar fotos, aplicar filtros y compartirlas al instante. Esta simplicidad y enfoque en el contenido visual resonó con los usuarios, lo que llevó a un rápido crecimiento.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div id="slide11" class="slide">
-                <div class="slide-content text-left">
-                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('spotify-content')">
-                        <div class="flex items-center">
-                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M8 12a4 4 0 108 0 4 4 0 00-8 0z"></path><path d="M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
-                            </div>
-                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Spotify</h3>
-                        </div>
-                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-                    </div>
-                    <div id="spotify-content" class="collapsible-content">
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Spotify comenzó su viaje como una idea simple pero revolucionaria: proporcionar una experiencia de transmisión de música sin interrupciones. El prototipo inicial era una aplicación de escritorio que permitía a los usuarios transmitir música al instante, sin necesidad de descargas ni almacenamiento en búfer. Esta versión temprana se desarrolló para probar la funcionalidad central y la experiencia del usuario, centrándose en las características esenciales que diferenciarían a Spotify de otros servicios de música.
-                        </p>
-                        <h4 class="text-xl font-bold text-gray-200 mb-2">Retroalimentación del Usuario e Iteración</h4>
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Los primeros usuarios del prototipo de Spotify proporcionaron retroalimentación valiosa que ayudó a dar forma al producto final. El equipo de desarrollo prestó mucha atención a las sugerencias y puntos de dolor de los usuarios, iterando en el diseño y la funcionalidad para mejorar la experiencia general. Este proceso iterativo fue esencial para refinar el servicio y asegurar que cumpliera con las necesidades de su audiencia.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div id="slide12" class="slide">
-                <div class="slide-content text-left">
-                    <div class="flex items-center justify-between mb-4 cursor-pointer" onclick="toggleCollapsible('uber-content')">
-                        <div class="flex items-center">
-                            <div class="bg-white p-3 rounded-full mr-4 shadow-lg">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"></path><path d="M12 11.25a3 3 0 100 6 3 3 0 000-6z"></path><path d="M12 11.25a3 3 0 100 6 3 3 0 000-6z"></path></svg>
-                            </div>
-                            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-blue-500">Uber</h3>
-                        </div>
-                        <svg class="toggle-icon w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-                    </div>
-                    <div id="uber-content" class="collapsible-content">
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            Uber revolucionó la industria del transporte al hacer que la solicitud de viajes fuera más accesible y conveniente. Inicialmente lanzada en 2009 como UberCab, la plataforma tenía como objetivo conectar a los pasajeros con los conductores a través de una simple aplicación móvil, eliminando la necesidad de los servicios de taxi tradicionales. Este enfoque innovador rápidamente ganó tracción, transformando la forma en que las personas se desplazan en áreas urbanas.
-                        </p>
-                        <h4 class="text-xl font-bold text-gray-200 mb-2">Características Principales</h4>
-                        <p class="text-lg text-gray-300 mb-4 justified-text">
-                            El MVP incluía características esenciales como el seguimiento de ubicación basado en GPS, la estimación de tarifas y un sistema de calificación tanto para conductores como para pasajeros. Estas características abordaban puntos de dolor clave en la industria de taxis tradicional, como precios impredecibles y calidad de servicio inconsistente. Al centrarse en estas funcionalidades principales, Uber pudo ofrecer una experiencia de usuario fluida desde el principio.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Conclusiones -->
-            <div id="slide13" class="slide">
-                <div class="slide-content text-left">
-                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-6 text-center">
-                        Conclusiones: Lecciones de MVPs Exitosos
-                    </h2>
-                    <div class="text-lg text-gray-300">
-                        <ul class="list-disc list-inside space-y-3 mb-4">
-                            <li><strong>Enfocarse en un Problema Real:</strong> Los productos más impactantes resuelven un punto de dolor específico.</li>
-                            <li><strong>Desarrollo Iterativo:</strong> El producto se mejora continuamente con los comentarios de los usuarios.</li>
-                            <li><strong>Enfoque Lean:</strong> Los MVPs están diseñados para probar hipótesis con una inversión mínima.</li>
-                            <li><strong>Propuesta de Valor Clara:</strong> El producto debe comunicar sus beneficios y características únicas.</li>
-                            <li><strong>Escalabilidad:</strong> Un MVP debe construirse pensando en el crecimiento y la evolución futura.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Slide 14: Taller con el formato original -->
-            <div id="slide14" class="slide">
-                <div class="slide-content text-left">
-                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-6 text-center">
-                        Taller: De la Idea al MVP en una Tarde
-                    </h2>
-                    <p class="text-xl text-gray-300 mb-4 justified-text">
-                        El objetivo es que cada equipo construya y pruebe un MVP de baja fidelidad en tiempo real.
-                    </p>
-                    <div class="space-y-6">
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-200 mb-2">Fase 1: La Hipótesis del Problema</h3>
-                            <p class="text-gray-300 mb-2 justified-text">
-                                Cada equipo debe definir su <strong>"Hipótesis del Problema"</strong> en una sola frase. Es crucial que se enfoquen en el problema y no en la solución.
-                            </p>
-                            <p class="text-gray-300 mb-2 italic">
-                                Ejemplo: "Creemos que los <strong>diseñadores gráficos freelance</strong> tienen el problema de <strong>demoras en los pagos</strong> porque los clientes no usan métodos de pago digitales."
-                            </p>
-                            <p class="text-gray-300 justified-text">
-                                <strong>Ten en cuenta:</strong> El problema debe ser <strong>claro, específico y medible</strong>. Deben enfocarse en un <strong>público objetivo</strong> y en un <strong>dolor</strong> real.
-                            </p>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-200 mb-2">Fase 2: Prototipo de Baja Fidelidad</h3>
-                            <p class="text-gray-300 mb-2 justified-text">
-                                Los equipos deben crear un prototipo de su MVP con materiales simples. La regla de oro es <strong>probar, no construir</strong>.
-                            </p>
-                            <p class="text-gray-300 justified-text">
-                                <strong>Materiales:</strong> Cartón, plastilina, LEGO, papel, post-its, o una serie de diapositivas digitales.
-                            </p>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold text-gray-200 mb-2">Fase 3: Sesión de Prueba y Retroalimentación</h3>
-                            <p class="text-gray-300 justified-text">
-                                Cada equipo presentará su MVP de baja fidelidad a otro grupo para recibir comentarios. Se enfocarán en qué fue lo más útil y qué cambiarían.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Slide 15: Ponerse en sus Zapatos (MOVIDO) -->
-            <div id="slide15" class="slide">
-                <div class="slide-content text-center">
-                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-8">
-                        Ponerse en sus Zapatos
-                    </h2>
-                    <img src="https://designthinking.gal/wp-content/uploads/2017/10/ponerse-en-sus-zapatos-1.jpg" alt="Ponerse en los zapatos del usuario" class="rounded-xl shadow-lg w-full max-w-2xl mx-auto">
-                    <p class="text-xl text-gray-400 mt-6 font-semibold">
-                        La empatía es el punto de partida para cualquier innovación exitosa.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Enlace a la herramienta -->
-            <div id="slide16" class="slide">
-                <div class="slide-content text-center">
-                    <h2 class="text-4xl sm:text-5xl font-extrabold mb-6">
-                        Pasa a la Acción
-                    </h2>
-                    <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-                        Es el momento de poner en práctica lo aprendido. Usa nuestra herramienta interactiva para construir el mapa de empatía de tu equipo.
-                    </p>
-                    <a href="https://innovacion-con-clase.github.io/mapa-de-empatia/" target="_blank" class="inline-block px-10 py-5 rounded-full font-bold text-white transition-all duration-300 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 transform hover:scale-105 shadow-lg">
-                        Abrir la Herramienta
-                    </a>
-                </div>
+            <div id="indexGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-[65vh] overflow-y-auto pr-1">
+                <!-- Generado dinámicamente -->
             </div>
         </div>
     </div>
 
-    <!-- Controles de navegación -->
-    <div class="fixed bottom-8 left-1/2 -translate-x-1/2 flex space-x-6 z-30">
-        <button id="prevBtn" class="bg-gray-700 text-white p-4 rounded-full shadow-lg hover:bg-gray-600 transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-7 h-7">
+    <!-- Contenedor principal de slides -->
+    <div class="presentation-wrapper">
+        <div id="slides-container" class="slide-container">
+
+            <!-- ================= SLIDE 1: PORTADA ================= -->
+            <div class="slide" data-title="1. Portada: Innovación Con Clase">
+                <div class="slide-content text-center py-12 relative overflow-hidden">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-widest mb-6 pulse-badge">
+                        Metodología Lean Startup &amp; Validación Ágil
+                    </div>
+                    <h1 class="gradient-title text-5xl sm:text-6xl lg:text-7xl font-extrabold mb-4 tracking-tight">
+                        Innovación Con Clase
+                    </h1>
+                    <p class="text-xl sm:text-2xl text-slate-300 max-w-2xl mx-auto font-normal mb-8">
+                        Del supuesto a la validación real a través del <span class="text-white font-semibold">Producto Mínimo Viable (MVP)</span>
+                    </p>
+
+                    <div class="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto mb-8 rounded-full"></div>
+
+                    <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-6 bg-slate-900/80 border border-slate-800 px-8 py-4 rounded-2xl">
+                        <div class="text-center sm:text-left">
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Docente</p>
+                            <p class="text-xl sm:text-2xl font-bold text-white">Wilson Pareja</p>
+                        </div>
+                        <div class="hidden sm:block w-px h-10 bg-slate-700"></div>
+                        <div class="text-center sm:text-left">
+                            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Institución</p>
+                            <p class="text-lg sm:text-xl font-semibold text-indigo-400">Fundación Universitaria Comfamiliar</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-500 mt-8">
+                        Usa las flechas del teclado <kbd class="px-2 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">←</kbd> <kbd class="px-2 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">→</kbd> o los controles inferiores para navegar
+                    </p>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 2: EL CICLO LEAN STARTUP (INTERACTIVO) ================= -->
+            <div class="slide" data-title="2. El Ciclo del Lean Startup">
+                <div class="slide-content">
+                    <div class="text-center mb-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Eric Ries · El Motor de la Innovación</span>
+                        <h2 class="gradient-title text-3xl sm:text-4xl font-extrabold mt-1">
+                            El Ciclo del Lean Startup
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Haz clic en cada fase del circuito para explorar cómo transformar ideas en aprendizaje validado.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <!-- Diagrama SVG Interactivo Nativo -->
+                        <div class="lg:col-span-7 bg-slate-950/70 border border-slate-800/80 rounded-2xl p-4 flex justify-center items-center">
+                            <svg viewBox="0 0 520 340" class="w-full max-w-lg h-auto select-none">
+                                <defs>
+                                    <linearGradient id="gradBuild" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#3b82f6" />
+                                        <stop offset="100%" stop-color="#6366f1" />
+                                    </linearGradient>
+                                    <linearGradient id="gradMeasure" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#8b5cf6" />
+                                        <stop offset="100%" stop-color="#d946ef" />
+                                    </linearGradient>
+                                    <linearGradient id="gradLearn" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#10b981" />
+                                        <stop offset="100%" stop-color="#06b6d4" />
+                                    </linearGradient>
+                                    <marker id="arrowIndigo" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                                        <path d="M0,0 L8,4 L0,8 Z" fill="#818cf8" />
+                                    </marker>
+                                    <marker id="arrowPurple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                                        <path d="M0,0 L8,4 L0,8 Z" fill="#c084fc" />
+                                    </marker>
+                                    <marker id="arrowEmerald" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                                        <path d="M0,0 L8,4 L0,8 Z" fill="#34d399" />
+                                    </marker>
+                                </defs>
+
+                                <!-- Círculo punteado de fondo -->
+                                <circle cx="260" cy="178" r="115" fill="none" stroke="#1e293b" stroke-width="3" stroke-dasharray="6 6" />
+
+                                <!-- Arcos de flujo -->
+                                <!-- Ideas (Arriba) -> Producto (Abajo Der) -->
+                                <path d="M 315 80 Q 410 115 380 215" fill="none" stroke="#6366f1" stroke-width="3.5" marker-end="url(#arrowIndigo)" />
+                                <!-- Producto (Abajo Der) -> Datos (Abajo Izq) -->
+                                <path d="M 325 275 Q 260 315 195 275" fill="none" stroke="#a855f7" stroke-width="3.5" marker-end="url(#arrowPurple)" />
+                                <!-- Datos (Abajo Izq) -> Ideas (Arriba) -->
+                                <path d="M 140 215 Q 110 115 205 80" fill="none" stroke="#10b981" stroke-width="3.5" marker-end="url(#arrowEmerald)" />
+
+                                <!-- Texto central -->
+                                <text x="260" y="168" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600" letter-spacing="1">VELOCIDAD DE</text>
+                                <text x="260" y="186" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">ITERACIÓN</text>
+                                <text x="260" y="203" text-anchor="middle" fill="#6366f1" font-size="10" font-weight="600">Mínimo Desperdicio</text>
+
+                                <!-- Etiquetas de los entregables intermedios -->
+                                <g onclick="selectCyclePhase('ideas')" class="cycle-node">
+                                    <rect x="205" y="18" width="110" height="32" rx="16" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+                                    <text x="260" y="38" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">💡 1. IDEAS</text>
+                                </g>
+
+                                <g onclick="selectCyclePhase('mvp')" class="cycle-node">
+                                    <rect x="335" y="238" width="130" height="32" rx="16" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+                                    <text x="400" y="258" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">🚀 3. PRODUCTO (MVP)</text>
+                                </g>
+
+                                <g onclick="selectCyclePhase('datos')" class="cycle-node">
+                                    <rect x="55" y="238" width="125" height="32" rx="16" fill="#1e293b" stroke="#a855f7" stroke-width="1.5" />
+                                    <text x="117" y="258" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">📊 5. DATOS REALES</text>
+                                </g>
+
+                                <!-- 3 Nodos Principales de Acción -->
+                                <!-- CONSTRUIR -->
+                                <g onclick="selectCyclePhase('construir')" class="cycle-node">
+                                    <circle cx="385" cy="135" r="40" fill="url(#gradBuild)" />
+                                    <text x="385" y="132" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">2. CONSTRUIR</text>
+                                    <text x="385" y="147" text-anchor="middle" fill="#dbeafe" font-size="9" font-weight="600">Experimento</text>
+                                </g>
+
+                                <!-- MEDIR -->
+                                <g onclick="selectCyclePhase('medir')" class="cycle-node">
+                                    <circle cx="260" cy="295" r="38" fill="url(#gradMeasure)" />
+                                    <text x="260" y="292" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">4. MEDIR</text>
+                                    <text x="260" y="307" text-anchor="middle" fill="#fae8ff" font-size="9" font-weight="600">Comportamiento</text>
+                                </g>
+
+                                <!-- APRENDER -->
+                                <g onclick="selectCyclePhase('aprender')" class="cycle-node">
+                                    <circle cx="135" cy="135" r="40" fill="url(#gradLearn)" />
+                                    <text x="135" y="132" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">6. APRENDER</text>
+                                    <text x="135" y="147" text-anchor="middle" fill="#d1fae5" font-size="9" font-weight="600">¿Pivotar o Seguir?</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Panel de detalle interactivo del ciclo -->
+                        <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                            <div id="cycleDetailBox" class="bg-slate-900/95 border border-indigo-500/40 rounded-2xl p-5 shadow-lg transition-all">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span id="cycleBadge" class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300">
+                                        Fase Activa · Haz clic en el gráfico
+                                    </span>
+                                </div>
+                                <h3 id="cycleTitle" class="text-2xl font-extrabold text-white mb-2">
+                                    2. CONSTRUIR (El MVP)
+                                </h3>
+                                <p id="cycleDesc" class="text-slate-300 text-sm leading-relaxed mb-4">
+                                    Transforma tu hipótesis más riesgosa en un <strong>Producto Mínimo Viable</strong> con la menor inversión de tiempo y dinero posible. El objetivo no es perfeccionar el producto, sino habilitar el experimento.
+                                </p>
+                                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+                                    <p class="text-xs uppercase font-bold text-indigo-400 mb-1">Pregunta Clave Docente:</p>
+                                    <p id="cycleQuestion" class="text-xs text-slate-300 italic">
+                                        "¿Cuál es la versión más pequeña que podemos poner hoy frente a un usuario real para comprobar si le importa?"
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Botones rápidos de fase -->
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="selectCyclePhase('construir')" class="px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-blue-300 text-xs font-bold transition">
+                                    🔨 Construir
+                                </button>
+                                <button onclick="selectCyclePhase('medir')" class="px-3 py-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/40 text-purple-300 text-xs font-bold transition">
+                                    📏 Medir
+                                </button>
+                                <button onclick="selectCyclePhase('aprender')" class="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">
+                                    🧠 Aprender
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 3: DEFINICIÓN MVP + METÁFORA KNIBERG ================= -->
+            <div class="slide" data-title="3. ¿Qué es un MVP? (Metáfora Kniberg)">
+                <div class="slide-content">
+                    <div class="text-center mb-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Concepto Fundamental</span>
+                        <h2 class="gradient-title text-3xl sm:text-4xl font-extrabold mt-1">
+                            Producto Mínimo Viable (MVP)
+                        </h2>
+                    </div>
+
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 mb-5 text-center max-w-4xl mx-auto">
+                        <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+                            Un <strong>MVP</strong> es la versión de un nuevo producto que permite a un equipo recolectar la <span class="text-indigo-400 font-bold">máxima cantidad de aprendizaje validado</span> sobre los clientes con el <span class="text-emerald-400 font-bold">menor esfuerzo posible</span>.
+                        </p>
+                    </div>
+
+                    <!-- Metáfora interactiva de Henrik Kniberg -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Cómo NO construir un MVP -->
+                        <div class="feature-card border-rose-500/30 bg-slate-950/80">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold uppercase">
+                                    ❌ Enfoque Tradicional (Incorrecto)
+                                </span>
+                                <span class="text-xs text-slate-400">Sin valor hasta el final</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Construir por partes aisladas</h3>
+                            <p class="text-xs text-slate-400 mb-4">
+                                Si el cliente quiere transportarse, entregarle primero una rueda y luego un chasis no le sirve para moverse ni te permite aprender nada en el camino.
+                            </p>
+
+                            <div class="grid grid-cols-4 gap-2 text-center bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                <div class="p-2 rounded-lg bg-rose-950/30 border border-rose-800/40">
+                                    <div class="text-2xl mb-1">🛞</div>
+                                    <p class="text-[11px] font-bold text-slate-300">1. Rueda</p>
+                                    <p class="text-[10px] text-rose-400">No rueda sola</p>
+                                </div>
+                                <div class="p-2 rounded-lg bg-rose-950/30 border border-rose-800/40">
+                                    <div class="text-2xl mb-1">🔩</div>
+                                    <p class="text-[11px] font-bold text-slate-300">2. Eje + Ruedas</p>
+                                    <p class="text-[10px] text-rose-400">Inusable</p>
+                                </div>
+                                <div class="p-2 rounded-lg bg-rose-950/30 border border-rose-800/40">
+                                    <div class="text-2xl mb-1">🚙</div>
+                                    <p class="text-[11px] font-bold text-slate-300">3. Carrocería</p>
+                                    <p class="text-[10px] text-rose-400">Sin motor</p>
+                                </div>
+                                <div class="p-2 rounded-lg bg-emerald-950/30 border border-emerald-700/40">
+                                    <div class="text-2xl mb-1">🚗</div>
+                                    <p class="text-[11px] font-bold text-slate-200">4. Automóvil</p>
+                                    <p class="text-[10px] text-emerald-400">Alto riesgo</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cómo SÍ construir un MVP -->
+                        <div class="feature-card border-emerald-500/40 bg-slate-950/80">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase">
+                                    ✅ Enfoque MVP (Henrik Kniberg)
+                                </span>
+                                <span class="text-xs text-emerald-400 font-semibold">Funcional desde el Día 1</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Resolver el problema en cada iteración</h3>
+                            <p class="text-xs text-slate-400 mb-4">
+                                Desde la primera versión resuelves la necesidad central (ir del punto A al punto B) y evolucionas con la retroalimentación real del usuario.
+                            </p>
+
+                            <div class="grid grid-cols-4 gap-2 text-center bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                <div class="p-2 rounded-lg bg-emerald-950/40 border border-emerald-600/40">
+                                    <div class="text-2xl mb-1">🛹</div>
+                                    <p class="text-[11px] font-bold text-white">1. Patineta</p>
+                                    <p class="text-[10px] text-emerald-400">¡Ya transporta!</p>
+                                </div>
+                                <div class="p-2 rounded-lg bg-emerald-950/40 border border-emerald-600/40">
+                                    <div class="text-2xl mb-1">🛴</div>
+                                    <p class="text-[11px] font-bold text-white">2. Monopatín</p>
+                                    <p class="text-[10px] text-emerald-400">+ Dirección</p>
+                                </div>
+                                <div class="p-2 rounded-lg bg-emerald-950/40 border border-emerald-600/40">
+                                    <div class="text-2xl mb-1">🚲</div>
+                                    <p class="text-[11px] font-bold text-white">3. Bicicleta</p>
+                                    <p class="text-[10px] text-emerald-400">+ Velocidad</p>
+                                </div>
+                                <div class="p-2 rounded-lg bg-indigo-950/50 border border-indigo-500/50">
+                                    <div class="text-2xl mb-1">🚗</div>
+                                    <p class="text-[11px] font-bold text-white">4. Automóvil</p>
+                                    <p class="text-[10px] text-indigo-300">Validado</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 4: LAS 3 FASES DEL MVP ================= -->
+            <div class="slide" data-title="4. Las 3 Fases del MVP">
+                <div class="slide-content text-center">
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Ruta Metodológica</span>
+                    <h2 class="gradient-title text-3xl sm:text-5xl font-extrabold mt-1 mb-8">
+                        Las 3 Fases del MVP
+                    </h2>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                        <!-- Fase 1 -->
+                        <div class="feature-card flex flex-col justify-between relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="bg-gradient-to-br from-rose-500 to-purple-600 p-3.5 rounded-2xl shadow-lg">
+                                        <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-3xl font-extrabold text-slate-700">01</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-indigo-300">La Hipótesis del Problema</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                                    Se enfoca en identificar y formular el <strong>dolor real</strong> que se busca resolver y para quién, antes de enamorarse de una solución técnica.
+                                </p>
+                            </div>
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-xs text-slate-400">
+                                <strong class="text-rose-400">Regla:</strong> Si el problema no duele, nadie usará la solución.
+                            </div>
+                        </div>
+
+                        <!-- Fase 2 -->
+                        <div class="feature-card flex flex-col justify-between relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="bg-gradient-to-br from-indigo-500 to-blue-600 p-3.5 rounded-2xl shadow-lg">
+                                        <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-3xl font-extrabold text-slate-700">02</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-indigo-300">Experimento Mínimo Viable</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                                    Construir el artefacto más simple (video, landing page, servicio manual o prototipo) que ponga a prueba la hipótesis frente a clientes reales.
+                                </p>
+                            </div>
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-xs text-slate-400">
+                                <strong class="text-indigo-400">Regla:</strong> Simula la tecnología antes de programarla.
+                            </div>
+                        </div>
+
+                        <!-- Fase 3 -->
+                        <div class="feature-card flex flex-col justify-between relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-3.5 rounded-2xl shadow-lg">
+                                        <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-3xl font-extrabold text-slate-700">03</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-indigo-300">Aprendizaje Validado</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                                    Analizar qué hicieron los usuarios (no solo qué dijeron) para tomar la decisión estratégica: <strong>Perseverar</strong>, <strong>Iterar</strong> o <strong>Pivotar</strong>.
+                                </p>
+                            </div>
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-xs text-slate-400">
+                                <strong class="text-emerald-400">Regla:</strong> Mide acciones reales (registros, compras, uso).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 5: CARACTERÍSTICAS CLAVE DE UN MVP ================= -->
+            <div class="slide" data-title="5. Características Clave de un MVP">
+                <div class="slide-content">
+                    <div class="text-center mb-8">
+                        <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">ADN del Producto</span>
+                        <h2 class="gradient-title text-3xl sm:text-5xl font-extrabold mt-1">
+                            4 Pilares de un MVP Efectivo
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="feature-card flex items-start space-x-4">
+                            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 p-3.5 rounded-2xl shrink-0 shadow-lg">
+                                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-indigo-300 mb-1">1. Funcionalidades Mínimas Esenciales</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    Elimina todo lo accesorio ("nice-to-have") y concéntrate exclusivamente en la propuesta de valor central que resuelve el problema principal.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card flex items-start space-x-4">
+                            <div class="bg-gradient-to-br from-blue-500 to-cyan-600 p-3.5 rounded-2xl shrink-0 shadow-lg">
+                                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-indigo-300 mb-1">2. Lanzamiento Rápido (Time-to-Learn)</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    Sale al mercado en días o semanas, no en meses. Como decía Reid Hoffman: <em>"Si no te avergüenza la primera versión de tu producto, lo lanzaste muy tarde"</em>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card flex items-start space-x-4">
+                            <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-3.5 rounded-2xl shrink-0 shadow-lg">
+                                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-indigo-300 mb-1">3. Rentable y de Bajo Riesgo</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    Se desarrolla con recursos limitados (herramientas no-code, procesos manuales o maquetas) para evitar quemar capital en supuestos no validados.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="feature-card flex items-start space-x-4">
+                            <div class="bg-gradient-to-br from-amber-500 to-orange-600 p-3.5 rounded-2xl shrink-0 shadow-lg">
+                                <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-indigo-300 mb-1">4. Base Escalable e Iterativa</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">
+                                    No es un producto estático: está diseñado como un vehículo de aprendizaje que evoluciona según las métricas reales y la demanda de los primeros adoptantes (*Early Adopters*).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 6: TRANSICIÓN A CASOS REALES ================= -->
+            <div class="slide" data-title="6. Tablero: Casos Reales de MVP">
+                <div class="slide-content text-center py-8">
+                    <span class="px-4 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-bold uppercase tracking-widest">
+                        Tablero Interactivo · De la Teoría al Mundo Real
+                    </span>
+                    <h2 class="gradient-title text-4xl sm:text-5xl font-extrabold mt-4 mb-3">
+                        Casos Reales de MVP
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-6">
+                        Haz clic en cualquier empresa para explorar su MVP, o usa las flechas <kbd class="px-2 py-0.5 bg-slate-800 rounded border border-slate-700 text-xs">←</kbd> <kbd class="px-2 py-0.5 bg-slate-800 rounded border border-slate-700 text-xs">→</kbd> para recorrerlos en orden:
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mb-6">
+                        <button onclick="navigateTo(6)" class="group bg-slate-900/90 hover:bg-blue-950/60 border border-slate-800 hover:border-blue-500/60 p-4 rounded-2xl transition text-left flex items-center gap-3.5 shadow-lg">
+                            <div class="text-3xl bg-blue-500/15 p-3 rounded-xl group-hover:scale-110 transition">📦</div>
+                            <div>
+                                <p class="text-base font-bold text-white group-hover:text-blue-300">1. Dropbox</p>
+                                <p class="text-xs text-blue-400 font-semibold">MVP de Video Explicativo</p>
+                            </div>
+                        </button>
+                        <button onclick="navigateTo(7)" class="group bg-slate-900/90 hover:bg-rose-950/60 border border-slate-800 hover:border-rose-500/60 p-4 rounded-2xl transition text-left flex items-center gap-3.5 shadow-lg">
+                            <div class="text-3xl bg-rose-500/15 p-3 rounded-xl group-hover:scale-110 transition">🏠</div>
+                            <div>
+                                <p class="text-base font-bold text-white group-hover:text-rose-300">2. Airbnb</p>
+                                <p class="text-xs text-rose-400 font-semibold">Landing + MVP Conserje</p>
+                            </div>
+                        </button>
+                        <button onclick="navigateTo(8)" class="group bg-slate-900/90 hover:bg-amber-950/60 border border-slate-800 hover:border-amber-500/60 p-4 rounded-2xl transition text-left flex items-center gap-3.5 shadow-lg">
+                            <div class="text-3xl bg-amber-500/15 p-3 rounded-xl group-hover:scale-110 transition">👟</div>
+                            <div>
+                                <p class="text-base font-bold text-white group-hover:text-amber-300">3. Zappos</p>
+                                <p class="text-xs text-amber-400 font-semibold">MVP "Mago de Oz"</p>
+                            </div>
+                        </button>
+                        <button onclick="navigateTo(9)" class="group bg-slate-900/90 hover:bg-pink-950/60 border border-slate-800 hover:border-pink-500/60 p-4 rounded-2xl transition text-left flex items-center gap-3.5 shadow-lg">
+                            <div class="text-3xl bg-pink-500/15 p-3 rounded-xl group-hover:scale-110 transition">📸</div>
+                            <div>
+                                <p class="text-base font-bold text-white group-hover:text-pink-300">4. Instagram</p>
+                                <p class="text-xs text-pink-400 font-semibold">Pivote "Zoom-In"</p>
+                            </div>
+                        </button>
+                        <button onclick="navigateTo(10)" class="group bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-800 hover:border-emerald-500/60 p-4 rounded-2xl transition text-left flex items-center gap-3.5 shadow-lg">
+                            <div class="text-3xl bg-emerald-500/15 p-3 rounded-xl group-hover:scale-110 transition">🎵</div>
+                            <div>
+                                <p class="text-base font-bold text-white group-hover:text-emerald-300">5. Spotify</p>
+                                <p class="text-xs text-emerald-400 font-semibold">Prototipo de Latencia Cero</p>
+                            </div>
+                        </button>
+                        <button onclick="navigateTo(11)" class="group bg-slate-900/90 hover:bg-cyan-950/60 border border-slate-800 hover:border-cyan-500/60 p-4 rounded-2xl transition text-left flex items-center gap-3.5 shadow-lg">
+                            <div class="text-3xl bg-cyan-500/15 p-3 rounded-xl group-hover:scale-110 transition">🚕</div>
+                            <div>
+                                <p class="text-base font-bold text-white group-hover:text-cyan-300">6. Uber</p>
+                                <p class="text-xs text-cyan-400 font-semibold">MVP Hiper-Local de Nicho</p>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <button onclick="navigateTo(12)" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-indigo-600/40 border border-slate-700 hover:border-indigo-500/50 text-xs font-bold text-slate-300 hover:text-white transition flex items-center gap-2">
+                            <span>Saltar casos e ir directo a Conclusiones</span>
+                            <span>➔</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 7: CASO 1 - DROPBOX ================= -->
+            <div class="slide" data-title="7. Caso Real: Dropbox (MVP Video)">
+                <div class="slide-content text-left">
+                    <!-- Barra superior de navegación entre casos -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800/80">
+                        <button onclick="navigateTo(5)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold transition flex items-center gap-1.5 border border-slate-700" title="Volver al Tablero de Casos (Tecla C)">
+                            <span>⬅</span>
+                            <span>Tablero de Casos</span>
+                        </button>
+                        <div class="flex flex-wrap items-center gap-1">
+                            <button onclick="navigateTo(6)" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-blue-600 text-white">📦 Dropbox</button>
+                            <button onclick="navigateTo(7)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🏠 Airbnb</button>
+                            <button onclick="navigateTo(8)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">👟 Zappos</button>
+                            <button onclick="navigateTo(9)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">📸 Instagram</button>
+                            <button onclick="navigateTo(10)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🎵 Spotify</button>
+                            <button onclick="navigateTo(11)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🚕 Uber</button>
+                        </div>
+                        <button onclick="navigateTo(12)" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold transition border border-indigo-500/30">
+                            Conclusiones ➔
+                        </button>
+                    </div>
+
+                    <!-- Cabecera del Caso -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-blue-600/20 border border-blue-500/40 p-3 rounded-2xl">
+                                <svg class="w-8 h-8 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 5L7.5 8.5 12 12l4.5-3.5L12 5zM7.5 8.5L3 12l4.5 3.5L12 12 7.5 8.5zM16.5 8.5L12 12l4.5 3.5L21 12l-4.5-3.5zM12 12l-4.5 3.5L12 19l4.5-3.5L12 12z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2.5">
+                                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Dropbox</h3>
+                                    <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                                        Tipo: MVP de Video Explicativo
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5">Fundador: Drew Houston (2007) · Validación antes de programar la arquitectura</p>
+                            </div>
+                        </div>
+
+                        <!-- Selector de Pestañas -->
+                        <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+                            <button onclick="switchCaseTab('dropbox', 'anatomy')" id="btn-dropbox-anatomy" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+                                🧬 Anatomía del MVP
+                            </button>
+                            <button onclick="switchCaseTab('dropbox', 'story')" id="btn-dropbox-story" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                                📖 Historia Completa
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vista 1: Anatomía del MVP -->
+                    <div id="tab-dropbox-anatomy" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-rose-400">🎯 1. Hipótesis del Problema</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Las personas olvidan sus memorias USB y sufren sincronizando archivos entre dispositivos, pero <strong>no saben que necesitan sincronización en la nube</strong> hasta que la ven funcionar.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-blue-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-blue-400">🛠️ 2. El Experimento (MVP)</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Sincronizar varios sistemas operativos requería meses de ingeniería. En vez de construirlo todo, Drew Houston grabó un <strong>video demostrativo de 3 minutos</strong> simulando cómo funcionaría.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-emerald-400">📈 3. Resultado Validado</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    La lista de espera de la versión beta pasó de <strong>5.000 a 75.000 personas en una sola noche</strong>, validando la demanda antes de invertir millones en servidores.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-xl">💬</span>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-indigo-300">Pregunta de Debate para la Clase:</p>
+                                <p class="text-sm text-slate-200">
+                                    ¿Por qué un simple video de 3 minutos se considera un MVP válido en Lean Startup aunque ningún usuario pudiera descargar todavía el programa?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vista 2: Historia Completa -->
+                    <div id="tab-dropbox-story" class="hidden space-y-3 text-sm text-slate-300 leading-relaxed bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                        <p>
+                            Dropbox surgió como un cambio de juego al ofrecer una solución simple, confiable y fácil de usar para almacenar y compartir archivos en línea. Sin embargo, su reto técnico inicial era enorme: lograr que una carpeta se sincronizara de forma invisible en Windows, Mac y Linux requería años de desarrollo de bajo nivel.
+                        </p>
+                        <p>
+                            Siguiendo los principios de Lean Startup, Drew Houston evitó el riesgo de construir durante años un producto que tal vez nadie usaría. Publicó en Hacker News un video sencillo narrado por él mismo donde movía archivos dentro de una carpeta y mostraba cómo aparecían instantáneamente en otro dispositivo, acompañado de un formulario de registro.
+                        </p>
+                        <p>
+                            Una vez validado el interés masivo de 75.000 usuarios reales, Dropbox escaló hasta integrar múltiples dispositivos, colaboración en tiempo real y encriptación avanzada, transformando la gestión de activos digitales en todo el mundo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 8: CASO 2 - AIRBNB ================= -->
+            <div class="slide" data-title="8. Caso Real: Airbnb (MVP Conserje)">
+                <div class="slide-content text-left">
+                    <!-- Barra superior de navegación entre casos -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800/80">
+                        <button onclick="navigateTo(5)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold transition flex items-center gap-1.5 border border-slate-700" title="Volver al Tablero de Casos (Tecla C)">
+                            <span>⬅</span>
+                            <span>Tablero de Casos</span>
+                        </button>
+                        <div class="flex flex-wrap items-center gap-1">
+                            <button onclick="navigateTo(6)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">📦 Dropbox</button>
+                            <button onclick="navigateTo(7)" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-rose-600 text-white">🏠 Airbnb</button>
+                            <button onclick="navigateTo(8)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">👟 Zappos</button>
+                            <button onclick="navigateTo(9)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">📸 Instagram</button>
+                            <button onclick="navigateTo(10)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🎵 Spotify</button>
+                            <button onclick="navigateTo(11)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🚕 Uber</button>
+                        </div>
+                        <button onclick="navigateTo(12)" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold transition border border-indigo-500/30">
+                            Conclusiones ➔
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-rose-600/20 border border-rose-500/40 p-3 rounded-2xl">
+                                <svg class="w-8 h-8 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2.5">
+                                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Airbnb</h3>
+                                    <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                                        Tipo: Landing Page + MVP Conserje
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5">Fundadores: Brian Chesky y Joe Gebbia (2007) · San Francisco</p>
+                            </div>
+                        </div>
+
+                        <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+                            <button onclick="switchCaseTab('airbnb', 'anatomy')" id="btn-airbnb-anatomy" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+                                🧬 Anatomía del MVP
+                            </button>
+                            <button onclick="switchCaseTab('airbnb', 'story')" id="btn-airbnb-story" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                                📖 Historia Completa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="tab-airbnb-anatomy" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-rose-400">🎯 1. Hipótesis del Problema</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Los asistentes a conferencias que encuentran hoteles agotados o caros están <strong>dispuestos a pagar por dormir en la casa de un extraño</strong> sobre un colchón inflable.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-blue-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-blue-400">🛠️ 2. El Experimento (MVP)</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Sin motores de búsqueda ni pagos automáticos: crearon un blog simple (<em>AirBed &amp; Breakfast</em>) con fotos de su propia sala y 3 colchones de aire más desayuno casero.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-emerald-400">📈 3. Resultado Validado</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    <strong>3 huéspedes pagaron $80 USD cada uno</strong>. Convivir con ellos les permitió descubrir qué valoraban los viajeros antes de abrir la plataforma a otros anfitriones.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-xl">💬</span>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-indigo-300">Pregunta de Debate para la Clase:</p>
+                                <p class="text-sm text-slate-200">
+                                    ¿Qué ventaja tuvo para los fundadores atender personalmente en su propio apartamento a los 3 primeros clientes en lugar de lanzar una app para 1.000 casas?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-airbnb-story" class="hidden space-y-3 text-sm text-slate-300 leading-relaxed bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                        <p>
+                            En 2007, dos compañeros de cuarto en San Francisco, Brian Chesky y Joe Gebbia, luchaban para pagar su alquiler. Al notar que todos los hoteles de la ciudad estaban agotados por una conferencia de diseño industrial, vieron una oportunidad para probar una idea que todos consideraban absurda: hospedar extraños en casa.
+                        </p>
+                        <p>
+                            Crearon un sitio web básico llamado "Air Bed &amp; Breakfast" sin mapas interactivos ni pasarelas complejas. Sus primeros tres huéspedes validaron que existía un mercado real para el alojamiento par-a-par (P2P).
+                        </p>
+                        <p>
+                            Lo que comenzó con tres colchones inflables para pagar la renta evolucionó, iteración tras iteración, en una plataforma global con millones de anuncios en todo el mundo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 9: CASO 3 - ZAPPOS ================= -->
+            <div class="slide" data-title="9. Caso Real: Zappos (MVP Mago de Oz)">
+                <div class="slide-content text-left">
+                    <!-- Barra superior de navegación entre casos -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800/80">
+                        <button onclick="navigateTo(5)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold transition flex items-center gap-1.5 border border-slate-700" title="Volver al Tablero de Casos (Tecla C)">
+                            <span>⬅</span>
+                            <span>Tablero de Casos</span>
+                        </button>
+                        <div class="flex flex-wrap items-center gap-1">
+                            <button onclick="navigateTo(6)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">📦 Dropbox</button>
+                            <button onclick="navigateTo(7)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🏠 Airbnb</button>
+                            <button onclick="navigateTo(8)" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-600 text-white">👟 Zappos</button>
+                            <button onclick="navigateTo(9)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">📸 Instagram</button>
+                            <button onclick="navigateTo(10)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🎵 Spotify</button>
+                            <button onclick="navigateTo(11)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🚕 Uber</button>
+                        </div>
+                        <button onclick="navigateTo(12)" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold transition border border-indigo-500/30">
+                            Conclusiones ➔
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-amber-500/20 border border-amber-500/40 p-3 rounded-2xl">
+                                <svg class="w-8 h-8 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2.5">
+                                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Zappos</h3>
+                                    <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                        Tipo: MVP "Mago de Oz"
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5">Fundador: Nick Swinmurn (1999) · Comercio electrónico de calzado</p>
+                            </div>
+                        </div>
+
+                        <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+                            <button onclick="switchCaseTab('zappos', 'anatomy')" id="btn-zappos-anatomy" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+                                🧬 Anatomía del MVP
+                            </button>
+                            <button onclick="switchCaseTab('zappos', 'story')" id="btn-zappos-story" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                                📖 Historia Completa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="tab-zappos-anatomy" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-rose-400">🎯 1. Hipótesis del Problema</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    En 1999 la duda era enorme: ¿Están las personas dispuestas a <strong>comprar zapatos por internet sin habérselos probado antes</strong> en una tienda física?
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-blue-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-blue-400">🛠️ 2. El Experimento (MVP)</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    <strong>Cero bodegas y cero inventario:</strong> Swinmurn tomó fotos a zapatos en tiendas locales y las subió a una web. Si alguien compraba, él iba corriendo a la tienda, los pagaba y los enviaba.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-emerald-400">📈 3. Resultado Validado</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Confirmó que la gente sí compraba calzado online y aprendió sobre tallas y devoluciones. Más tarde Zappos fue adquirida por <strong>Amazon por $1.200 millones USD</strong>.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-xl">💬</span>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-indigo-300">Concepto Clave — ¿Qué es un MVP "Mago de Oz"?</p>
+                                <p class="text-sm text-slate-200">
+                                    El cliente ve una tienda online que parece totalmente automatizada por delante, pero detrás del telón todo el proceso logístico lo hace el fundador manualmente para validar sin arriesgar capital.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-zappos-story" class="hidden space-y-3 text-sm text-slate-300 leading-relaxed bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                        <p>
+                            En los primeros días del comercio electrónico, vender zapatos en línea parecía una empresa destinada al fracaso. En lugar de invertir millones en bodegas, inventario y acuerdos con fábricas, Nick Swinmurn adoptó un enfoque radicalmente ágil.
+                        </p>
+                        <p>
+                            Visitó zapaterías locales, pidió permiso para fotografiar su inventario y publicó las imágenes en una página web sencilla. Aunque al comprar zapatos a precio minorista no ganaba dinero en cada par, su objetivo no era la rentabilidad inmediata sino el aprendizaje validado.
+                        </p>
+                        <p>
+                            Una vez validada la demanda y comprendido el reto de las devoluciones gratuitas, Zappos construyó su propia cadena logística y revolucionó el comercio electrónico.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 10: CASO 4 - INSTAGRAM ================= -->
+            <div class="slide" data-title="10. Caso Real: Instagram (Pivote Zoom-In)">
+                <div class="slide-content text-left">
+                    <!-- Barra superior de navegación entre casos -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800/80">
+                        <button onclick="navigateTo(5)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold transition flex items-center gap-1.5 border border-slate-700" title="Volver al Tablero de Casos (Tecla C)">
+                            <span>⬅</span>
+                            <span>Tablero de Casos</span>
+                        </button>
+                        <div class="flex flex-wrap items-center gap-1">
+                            <button onclick="navigateTo(6)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">📦 Dropbox</button>
+                            <button onclick="navigateTo(7)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🏠 Airbnb</button>
+                            <button onclick="navigateTo(8)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">👟 Zappos</button>
+                            <button onclick="navigateTo(9)" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-pink-600 text-white">📸 Instagram</button>
+                            <button onclick="navigateTo(10)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🎵 Spotify</button>
+                            <button onclick="navigateTo(11)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🚕 Uber</button>
+                        </div>
+                        <button onclick="navigateTo(12)" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold transition border border-indigo-500/30">
+                            Conclusiones ➔
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-pink-500/20 border border-pink-500/40 p-3 rounded-2xl">
+                                <svg class="w-8 h-8 text-pink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2.5">
+                                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Instagram</h3>
+                                    <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                                        Tipo: Pivote "Zoom-In" (De Burbn a Instagram)
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5">Fundadores: Kevin Systrom y Mike Krieger (2010) · El poder de recortar funciones</p>
+                            </div>
+                        </div>
+
+                        <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+                            <button onclick="switchCaseTab('instagram', 'anatomy')" id="btn-instagram-anatomy" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+                                🧬 Anatomía del MVP
+                            </button>
+                            <button onclick="switchCaseTab('instagram', 'story')" id="btn-instagram-story" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                                📖 Historia Completa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="tab-instagram-anatomy" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-rose-400">🎯 1. El Problema Detectado</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Su primera app, <strong>Burbn</strong>, tenía demasiadas cosas (check-ins, juegos, planes, puntos y fotos). Los usuarios se confundían, pero <strong>usaban masivamente la función de fotos</strong>.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-blue-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-blue-400">🛠️ 2. El Experimento (Pivote)</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Eliminaron el 90% de su código y dejaron <strong>una sola función</strong>: subir una foto cuadrada con un filtro bonito en solo 3 clics. La rebautizaron <em>Instagram</em>.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-emerald-400">📈 3. Resultado Validado</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Lograron <strong>25.000 descargas en las primeras 24 horas</strong> y 1 millón de usuarios en dos meses, demostrando que "menos es más".
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-xl">💬</span>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-indigo-300">Lección Lean Startup — Pivote de Acercamiento (Zoom-In):</p>
+                                <p class="text-sm text-slate-200">
+                                    A veces innovar no consiste en agregar más botones, sino en tener la valentía de eliminar todo lo que distrae del verdadero valor para el usuario.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-instagram-story" class="hidden space-y-3 text-sm text-slate-300 leading-relaxed bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                        <p>
+                            Instagram no comenzó como la red social visual que conocemos hoy. Su viaje inició como Burbn, una aplicación de geolocalización inspirada en Foursquare que permitía hacer check-in, programar salidas con amigos, ganar puntos y adjuntar fotos.
+                        </p>
+                        <p>
+                            Al medir los datos reales de uso (Fase Medir del ciclo Lean Startup), Systrom y Krieger notaron que nadie usaba los puntos ni las reservas, pero los usuarios abrían la app exclusivamente para aplicar filtros a sus fotografías móviles y compartirlas.
+                        </p>
+                        <p>
+                            Tomaron la decisión radical de descartar meses de trabajo en Burbn y enfocar el nuevo MVP únicamente en la fotografía móvil instantánea.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 11: CASO 5 - SPOTIFY ================= -->
+            <div class="slide" data-title="11. Caso Real: Spotify (Prototipo Técnico)">
+                <div class="slide-content text-left">
+                    <!-- Barra superior de navegación entre casos -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800/80">
+                        <button onclick="navigateTo(5)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold transition flex items-center gap-1.5 border border-slate-700" title="Volver al Tablero de Casos (Tecla C)">
+                            <span>⬅</span>
+                            <span>Tablero de Casos</span>
+                        </button>
+                        <div class="flex flex-wrap items-center gap-1">
+                            <button onclick="navigateTo(6)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">📦 Dropbox</button>
+                            <button onclick="navigateTo(7)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🏠 Airbnb</button>
+                            <button onclick="navigateTo(8)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">👟 Zappos</button>
+                            <button onclick="navigateTo(9)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">📸 Instagram</button>
+                            <button onclick="navigateTo(10)" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-600 text-white">🎵 Spotify</button>
+                            <button onclick="navigateTo(11)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🚕 Uber</button>
+                        </div>
+                        <button onclick="navigateTo(12)" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold transition border border-indigo-500/30">
+                            Conclusiones ➔
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-emerald-500/20 border border-emerald-500/40 p-3 rounded-2xl">
+                                <svg class="w-8 h-8 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="9"></circle>
+                                    <path stroke-linecap="round" d="M8 11.5c2.5-1 5.5-1 8 0M7 8.5c3.5-1.2 6.5-1.2 10 0M9 14.5c1.8-.6 4.2-.6 6 0"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2.5">
+                                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Spotify</h3>
+                                    <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                        Tipo: MVP de Hipótesis de Experiencia (Latencia Cero)
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5">Fundadores: Daniel Ek y Martin Lorentzon (2006) · Suecia</p>
+                            </div>
+                        </div>
+
+                        <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+                            <button onclick="switchCaseTab('spotify', 'anatomy')" id="btn-spotify-anatomy" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+                                🧬 Anatomía del MVP
+                            </button>
+                            <button onclick="switchCaseTab('spotify', 'story')" id="btn-spotify-story" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                                📖 Historia Completa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="tab-spotify-anatomy" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-rose-400">🎯 1. Hipótesis Crítica</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Los usuarios dejarán la piratería musical y pagarán una suscripción <strong>solo si la canción suena al instante (en menos de 200 ms)</strong> como si estuviera en su disco duro.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-blue-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-blue-400">🛠️ 2. El Experimento (MVP)</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    No crearon apps móviles ni redes sociales primero: hicieron una <strong>app de escritorio cerrada por invitación en Suecia</strong> con las canciones que ellos tenían a mano para probar la velocidad de reproducción.
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-emerald-400">📈 3. Resultado Validado</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    La sensación de "magia instantánea" convenció tanto a usuarios como a las grandes disqueras para firmar licencias y escalar el modelo Freemium.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-xl">💬</span>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-indigo-300">Pregunta de Debate para la Clase:</p>
+                                <p class="text-sm text-slate-200">
+                                    ¿Por qué para Spotify su MVP sí requería resolver primero un reto técnico (reproducción sin espera) mientras que para Zappos o Airbnb no?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-spotify-story" class="hidden space-y-3 text-sm text-slate-300 leading-relaxed bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                        <p>
+                            A mediados de los años 2000, la industria musical sufría por las descargas ilegales y la lentitud de las plataformas web de audio. Daniel Ek identificó que la única forma de competir contra la piratería era ofrecer una experiencia más rápida y cómoda.
+                        </p>
+                        <p>
+                            El prototipo inicial de Spotify se centró obsesivamente en un único indicador: eliminar el tiempo de carga (buffering). Al probar la aplicación cerrada con primeros usuarios y bloggers musicales en Suecia, confirmaron que las personas escuchaban horas seguidas cuando la reproducción era instantánea.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 12: CASO 6 - UBER ================= -->
+            <div class="slide" data-title="12. Caso Real: Uber (MVP de Nicho)">
+                <div class="slide-content text-left">
+                    <!-- Barra superior de navegación entre casos -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800/80">
+                        <button onclick="navigateTo(5)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-bold transition flex items-center gap-1.5 border border-slate-700" title="Volver al Tablero de Casos (Tecla C)">
+                            <span>⬅</span>
+                            <span>Tablero de Casos</span>
+                        </button>
+                        <div class="flex flex-wrap items-center gap-1">
+                            <button onclick="navigateTo(6)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">📦 Dropbox</button>
+                            <button onclick="navigateTo(7)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🏠 Airbnb</button>
+                            <button onclick="navigateTo(8)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">👟 Zappos</button>
+                            <button onclick="navigateTo(9)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">📸 Instagram</button>
+                            <button onclick="navigateTo(10)" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white">🎵 Spotify</button>
+                            <button onclick="navigateTo(11)" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-cyan-600 text-white">🚕 Uber</button>
+                        </div>
+                        <button onclick="navigateTo(12)" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-300 text-xs font-bold transition border border-indigo-500/30">
+                            Conclusiones ➔
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-cyan-500/20 border border-cyan-500/40 p-3 rounded-2xl">
+                                <svg class="w-8 h-8 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2.5">
+                                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Uber (UberCab)</h3>
+                                    <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                                        Tipo: MVP Hiper-Local de Nicho
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5">Fundadores: Garrett Camp y Travis Kalanick (2009) · Solo 3 autos en San Francisco</p>
+                            </div>
+                        </div>
+
+                        <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+                            <button onclick="switchCaseTab('uber', 'anatomy')" id="btn-uber-anatomy" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+                                🧬 Anatomía del MVP
+                            </button>
+                            <button onclick="switchCaseTab('uber', 'story')" id="btn-uber-story" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                                📖 Historia Completa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="tab-uber-anatomy" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-rose-400">🎯 1. Hipótesis del Problema</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Conseguir un taxi en San Francisco era lento e impredecible. ¿Usarían los profesionales una app para pedir un auto privado con 1 botón y pago automático?
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-blue-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-blue-400">🛠️ 2. El Experimento (MVP)</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    Lanzaron <strong>UberCab</strong> solo en San Francisco, con apenas <strong>3 autos sedán negros</strong> y acceso por código de invitación (e incluso pedidos por SMS).
+                                </p>
+                            </div>
+                            <div class="bg-slate-950/80 border border-emerald-500/30 rounded-xl p-4">
+                                <span class="text-xs font-bold uppercase text-emerald-400">📈 3. Resultado Validado</span>
+                                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                                    El boca a boca entre el nicho tecnológico disparó la demanda, permitiéndoles luego abrir UberX (conductores particulares) y expandirse globalmente.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-xl">💬</span>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-indigo-300">Pregunta de Debate para la Clase:</p>
+                                <p class="text-sm text-slate-200">
+                                    ¿Por qué es más inteligente empezar dominando un pequeño nicho (una sola ciudad o una sola universidad) antes de intentar lanzar para todo el país?
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-uber-story" class="hidden space-y-3 text-sm text-slate-300 leading-relaxed bg-slate-950/60 p-5 rounded-xl border border-slate-800">
+                        <p>
+                            Uber revolucionó la movilidad urbana resolviendo un dolor cotidiano: esperar bajo la lluvia sin saber si pasará un taxi ni cuánto cobrará. Su primera versión, llamada UberCab en 2009, no tenía tarifas dinámicas complejas, ni UberEats, ni miles de conductores.
+                        </p>
+                        <p>
+                            Comenzaron conectando únicamente a un grupo pequeño de usuarios con tres conductores profesionales de limusinas que tenían tiempos muertos entre viajes. Al validar la experiencia de pedir con un clic, ver el GPS en tiempo real y bajarse sin usar efectivo, sentaron las bases de su expansión mundial.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 13: CONCLUSIONES ================= -->
+            <div class="slide" data-title="13. Conclusiones: Lecciones de MVPs Exitosos">
+                <div class="slide-content">
+                    <div class="text-center mb-6">
+                        <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Síntesis Académica</span>
+                        <h2 class="gradient-title text-3xl sm:text-5xl font-extrabold mt-1">
+                            5 Reglas de Oro de los MVPs Exitosos
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="feature-card">
+                            <div class="text-indigo-400 font-extrabold text-xs uppercase mb-1">Lección 01</div>
+                            <h3 class="text-lg font-bold text-white mb-1.5">Enamórate del Problema, no de la Solución</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Los productos más impactantes nacen de resolver un dolor específico y frecuente. La solución técnica puede cambiar; el problema del usuario es tu brújula.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="text-purple-400 font-extrabold text-xs uppercase mb-1">Lección 02</div>
+                            <h3 class="text-lg font-bold text-white mb-1.5">Un MVP es un Proceso, no un Producto</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Ya sea un video (Dropbox) o comprar zapatos en la esquina (Zappos), el MVP existe para responder una pregunta crítica con datos reales.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="text-emerald-400 font-extrabold text-xs uppercase mb-1">Lección 03</div>
+                            <h3 class="text-lg font-bold text-white mb-1.5">Mide Acciones, no Opiniones</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                En una encuesta todos dicen "sí lo compraría". Un MVP mide compromisos reales: tiempo, correo electrónico, reservas o dinero.
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="text-amber-400 font-extrabold text-xs uppercase mb-1">Lección 04</div>
+                            <h3 class="text-lg font-bold text-white mb-1.5">Recorta sin Miedo (Efecto Instagram)</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Si tu primer prototipo tiene 10 funciones, probablemente sobran 9. Quédate con la única acción que entrega la propuesta de valor central.
+                            </p>
+                        </div>
+
+                        <div class="feature-card md:col-span-2 lg:col-span-2 bg-gradient-to-r from-indigo-950/70 to-purple-950/70 border-indigo-500/40">
+                            <div class="text-pink-400 font-extrabold text-xs uppercase mb-1">Lección 05 · Mentalidad Emprendedora</div>
+                            <h3 class="text-lg font-bold text-white mb-1.5">Fracasar rápido y barato es Aprender</h3>
+                            <p class="text-xs text-slate-200 leading-relaxed">
+                                Descubrir en una tarde que una hipótesis estaba equivocada no es un fracaso: es ahorrar meses de trabajo y descubrir el camino hacia un <strong>Pivote Exitoso</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 14: MINI-QUIZ INTERACTIVO ("¿ES UN MVP O NO?") ================= -->
+            <div class="slide" data-title="14. Termómetro de Clase: ¿Es esto un MVP?">
+                <div class="slide-content">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Dinámica Participativa Pre-Taller</span>
+                            <h2 class="gradient-title text-2xl sm:text-4xl font-extrabold">
+                                Termómetro de Clase: ¿Es un MVP o NO?
+                            </h2>
+                        </div>
+                        <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 border border-slate-700 transition">
+                            🔄 Reiniciar Retos
+                        </button>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-400 mb-5">
+                        Pide a los estudiantes que voten levantando la mano antes de revelar cada respuesta en pantalla:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Reto 1 -->
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-indigo-400">Escenario A · Gastronomía Universitaria</span>
+                                <p class="text-sm text-white font-medium mt-1 mb-3">
+                                    Un equipo quiere abrir un restaurante saludable pero antes ofrece por WhatsApp 25 almuerzos cocinados en casa para ver cuántos estudiantes realmente pagan por adelantado.
+                                </p>
+                            </div>
+                            <div>
+                                <div id="quiz-btns-1" class="flex gap-2">
+                                    <button onclick="answerQuiz(1, true, true)" class="flex-1 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">✅ Sí es un MVP</button>
+                                    <button onclick="answerQuiz(1, false, true)" class="flex-1 py-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 border border-rose-500/40 text-rose-300 text-xs font-bold transition">❌ No es un MVP</button>
+                                </div>
+                                <div id="quiz-ans-1" class="hidden mt-2 p-2.5 rounded-lg text-xs"></div>
+                            </div>
+                        </div>
+
+                        <!-- Reto 2 -->
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-indigo-400">Escenario B · App de Parqueaderos</span>
+                                <p class="text-sm text-white font-medium mt-1 mb-3">
+                                    Un grupo programa durante 3 meses la pantalla de inicio de sesión, recuperación de contraseña y perfil de usuario, pero la app aún no muestra ningún cupo de parqueo.
+                                </p>
+                            </div>
+                            <div>
+                                <div id="quiz-btns-2" class="flex gap-2">
+                                    <button onclick="answerQuiz(2, true, false)" class="flex-1 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">✅ Sí es un MVP</button>
+                                    <button onclick="answerQuiz(2, false, false)" class="flex-1 py-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 border border-rose-500/40 text-rose-300 text-xs font-bold transition">❌ No es un MVP</button>
+                                </div>
+                                <div id="quiz-ans-2" class="hidden mt-2 p-2.5 rounded-lg text-xs"></div>
+                            </div>
+                        </div>
+
+                        <!-- Reto 3 -->
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-indigo-400">Escenario C · Tutorías Académicas</span>
+                                <p class="text-sm text-white font-medium mt-1 mb-3">
+                                    Una página web sencilla con un botón "Reservar Tutoría de Cálculo por $15.000" que, al hacer clic, mide cuántos intentan comprar y los conecta manualmente con un monitor.
+                                </p>
+                            </div>
+                            <div>
+                                <div id="quiz-btns-3" class="flex gap-2">
+                                    <button onclick="answerQuiz(3, true, true)" class="flex-1 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">✅ Sí es un MVP</button>
+                                    <button onclick="answerQuiz(3, false, true)" class="flex-1 py-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 border border-rose-500/40 text-rose-300 text-xs font-bold transition">❌ No es un MVP</button>
+                                </div>
+                                <div id="quiz-ans-3" class="hidden mt-2 p-2.5 rounded-lg text-xs"></div>
+                            </div>
+                        </div>
+
+                        <!-- Reto 4 -->
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-indigo-400">Escenario D · Encuesta de Opinión</span>
+                                <p class="text-sm text-white font-medium mt-1 mb-3">
+                                    Preguntarle a 10 amigos del salón: "¿A ustedes les parecería chévere si existiera una aplicación para intercambiar libros usados?" y que todos respondan que sí.
+                                </p>
+                            </div>
+                            <div>
+                                <div id="quiz-btns-4" class="flex gap-2">
+                                    <button onclick="answerQuiz(4, true, false)" class="flex-1 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-500/40 text-emerald-300 text-xs font-bold transition">✅ Sí es un MVP</button>
+                                    <button onclick="answerQuiz(4, false, false)" class="flex-1 py-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 border border-rose-500/40 text-rose-300 text-xs font-bold transition">❌ No es un MVP</button>
+                                </div>
+                                <div id="quiz-ans-4" class="hidden mt-2 p-2.5 rounded-lg text-xs"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SLIDE 15: TALLER PRÁCTICO + PLANTILLA ENTREGABLE PDF ================= -->
+            <div class="slide" data-title="15. Taller y Plantilla Entregable de MVP (PDF)">
+                <div class="slide-content text-left">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-800">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-400">Manos a la Obra · Trabajo en Equipos</span>
+                            <h2 class="gradient-title text-2xl sm:text-3xl font-extrabold">
+                                Taller: De la Idea al MVP en una Tarde
+                            </h2>
+                        </div>
+
+                        <!-- Pestañas del Taller -->
+                        <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+                            <button onclick="switchWorkshopTab('phases')" id="btn-ws-phases" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+                                📋 Instrucciones (3 Fases)
+                            </button>
+                            <button onclick="switchWorkshopTab('builder')" id="btn-ws-builder" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                                📄 Plantilla del Estudiante (Generar PDF)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña 1: Las 3 Fases del Taller -->
+                    <div id="ws-tab-phases" class="space-y-4">
+                        <p class="text-sm sm:text-base text-slate-300">
+                            <strong>Objetivo:</strong> Que cada equipo formule una hipótesis clara, construya un prototipo de baja fidelidad, lo ponga a prueba y <strong>descargue su ficha PDF de entrega</strong>.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Fase 1 -->
+                            <div class="bg-slate-950/90 border border-indigo-500/30 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300">Fase 1</span>
+                                    <span class="text-xs text-slate-400">Enfoque en el Dolor</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-white mb-2">La Hipótesis del Problema</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                    Definir en <strong>una sola frase</strong> el problema, sin mencionar todavía la solución. Debe ser claro, específico y medible.
+                                </p>
+                                <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-[11px] text-slate-300 italic">
+                                    "Creemos que los <strong class="text-indigo-300">diseñadores freelance</strong> tienen el problema de <strong class="text-rose-300">demoras en los pagos</strong> porque <strong class="text-amber-300">los clientes no usan métodos digitales</strong>."
+                                </div>
+                            </div>
+
+                            <!-- Fase 2 -->
+                            <div class="bg-slate-950/90 border border-purple-500/30 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300">Fase 2</span>
+                                    <span class="text-xs text-slate-400">Probar, no construir</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-white mb-2">Prototipo de Baja Fidelidad</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                    Crear un artefacto tangible o simulado que permita a un usuario interactuar con la propuesta de valor en minutos.
+                                </p>
+                                <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-[11px] text-slate-300">
+                                    <strong class="text-purple-300">Materiales válidos:</strong> Papel, cartón, post-its, LEGO, plastilina, juego de roles (Mago de Oz) o boceto navegable.
+                                </div>
+                            </div>
+
+                            <!-- Fase 3 -->
+                            <div class="bg-slate-950/90 border border-emerald-500/30 rounded-xl p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">Fase 3</span>
+                                    <span class="text-xs text-slate-400">Aprendizaje Validado</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-white mb-2">Prueba y Retroalimentación</h3>
+                                <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                                    Cada equipo pondrá su MVP en manos de otro grupo sin explicarle cómo usarlo primero, observando sus reacciones reales.
+                                </p>
+                                <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-[11px] text-slate-300">
+                                    <strong class="text-emerald-300">Entregable:</strong> Completar la plantilla interactiva y descargar el PDF para entrega al docente.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center pt-1">
+                            <button onclick="switchWorkshopTab('builder')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold shadow-lg transition flex items-center gap-2">
+                                <span>📄 Abrir Plantilla Entregable del Estudiante y Generador de PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pestaña 2: Plantilla Entregable del Estudiante + Generador PDF -->
+                    <div id="ws-tab-builder" class="hidden space-y-3">
+                        <!-- Barra de ejemplos y limpieza -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[11px] font-bold text-slate-400 mr-1">Ejemplos Guía:</span>
+                                <button onclick="loadHypothesisPreset('freelance')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-indigo-300 border border-slate-700">Freelancers</button>
+                                <button onclick="loadHypothesisPreset('cafeteria')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-emerald-300 border border-slate-700">Cafetería U.</button>
+                                <button onclick="loadHypothesisPreset('transporte')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-amber-300 border border-slate-700">Movilidad</button>
+                                <button onclick="clearMvpTemplate()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-[11px] font-semibold text-rose-300 border border-rose-500/30 ml-1">🧹 Limpiar para Estudiante</button>
+                            </div>
+
+                            <button onclick="exportMvpPdf()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-extrabold shadow-lg transition flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                <span>Generar PDF para Entrega</span>
+                            </button>
+                        </div>
+
+                        <!-- Datos del Proyecto y Participantes -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-950/60 p-3 rounded-xl border border-indigo-500/30">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-white mb-1">🚀 Nombre del Proyecto / Idea de MVP *</label>
+                                <input id="mvpProjectName" type="text" oninput="updateHypothesisPreview()" value="PayLink Freelance" class="w-full bg-slate-900 border border-slate-700 focus:border-indigo-500 rounded-lg px-3 py-1.5 text-xs text-white font-semibold outline-none" placeholder="Ej: EcoRuta Comfamiliar / CaféExprés...">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-white mb-1">👥 Integrantes del Equipo (Participantes) *</label>
+                                <input id="mvpTeamMembers" type="text" oninput="updateHypothesisPreview()" value="Ana María Gómez, Carlos Andrés Ríos, Valentina López" class="w-full bg-slate-900 border border-slate-700 focus:border-indigo-500 rounded-lg px-3 py-1.5 text-xs text-white outline-none" placeholder="Nombres y apellidos de los integrantes del grupo...">
+                            </div>
+                        </div>
+
+                        <!-- Campos de las 3 Fases -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-indigo-300 mb-1">Fase 1A · Público Objetivo (Early Adopters)</label>
+                                <input id="hypTarget" type="text" oninput="updateHypothesisPreview()" value="los diseñadores gráficos freelance" class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" placeholder="Ej: los estudiantes de jornada nocturna...">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-rose-300 mb-1">Fase 1B · Problema / Dolor Real</label>
+                                <input id="hypProblem" type="text" oninput="updateHypothesisPreview()" value="sufren demoras de hasta 30 días en recibir sus pagos" class="w-full bg-slate-950 border border-slate-700 focus:border-rose-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" placeholder="Ej: pierden 25 minutos haciendo fila...">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-amber-300 mb-1">Fase 1C · Causa Raíz / Obstáculo</label>
+                                <input id="hypCause" type="text" oninput="updateHypothesisPreview()" value="los clientes pequeños desconfían o no usan pasarelas digitales" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" placeholder="Ej: solo hay una caja de pago en hora pico...">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-purple-300 mb-1">Fase 2A · Tipo de MVP Elegido</label>
+                                <select id="mvpTypeSelect" onchange="updateHypothesisPreview()" class="w-full bg-slate-950 border border-slate-700 focus:border-purple-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+                                    <option value="MVP Mago de Oz (Simulado detrás de escena)">🧙‍♂️ Mago de Oz (Simulado)</option>
+                                    <option value="MVP Conserje (Servicio manual personalizado)">🛎️ MVP Conserje (Manual)</option>
+                                    <option value="Prototipo Físico / Papel / Cartón / LEGO">📦 Prototipo en Papel / Cartón / LEGO</option>
+                                    <option value="Landing Page / Puerta Falsa (Smoke Test)">🌐 Landing Page / Puerta Falsa</option>
+                                    <option value="MVP de Video Explicativo (Estilo Dropbox)">🎬 Video Explicativo</option>
+                                    <option value="Boceto Digital Navegable (Wireframe)">📱 Boceto Digital Navegable</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] font-bold uppercase text-emerald-300 mb-1">Fase 2B · Descripción del Prototipo y Materiales ("Probar, no construir")</label>
+                                <input id="hypMvp" type="text" oninput="updateHypothesisPreview()" value="un link de cobro simulado en WhatsApp con boceto en papel que libera archivos al mostrar comprobante" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" placeholder="¿Qué construyeron hoy y cómo lo probarán con el otro grupo?">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] font-bold uppercase text-cyan-300 mb-1">Fase 3A · Aprendizaje Validado / Retroalimentación del Grupo Evaluador</label>
+                                <input id="mvpFeedback" type="text" oninput="updateHypothesisPreview()" value="Les gustó la entrega inmediata del archivo, pero pidieron agregar un botón de pago por Nequi/Daviplata visible en el primer paso." class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" placeholder="¿Qué fue lo más útil para los usuarios y qué cambiarían en la iteración 2?">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase text-pink-300 mb-1">Fase 3B · Decisión del Equipo</label>
+                                <select id="mvpDecision" onchange="updateHypothesisPreview()" class="w-full bg-slate-950 border border-slate-700 focus:border-pink-500 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+                                    <option value="Iterar (Mejorar el prototipo con los ajustes sugeridos)">🔄 Iterar (Ajustar prototipo)</option>
+                                    <option value="Perseverar (Hipótesis validada con éxito)">✅ Perseverar (Seguir adelante)</option>
+                                    <option value="Pivotar (Cambiar enfoque, problema o segmento)">🔀 Pivotar (Cambiar rumbo)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta Vista Previa en Tiempo Real -->
+                        <div class="bg-gradient-to-br from-slate-950 to-indigo-950/60 border border-indigo-500/40 rounded-2xl p-3.5 shadow-xl">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
+                                <span id="previewHeaderBadge" class="text-[10px] font-bold uppercase tracking-widest text-indigo-400">Vista Previa del Entregable Oficial</span>
+                                <span class="text-[10px] text-slate-400">Listo para exportar en PDF</span>
+                            </div>
+                            <p id="hypOutput" class="text-xs sm:text-sm text-slate-100 leading-relaxed">
+                                <!-- Se actualiza vía JS -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Controles inferiores de navegación -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 flex items-center space-x-4 z-30 bg-slate-900/90 backdrop-blur-md border border-slate-700/70 px-4 py-2 rounded-full shadow-2xl">
+        <button id="prevBtn" class="bg-slate-800 text-white p-2.5 rounded-full hover:bg-indigo-600 transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed" title="Anterior (Flecha Izquierda)">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
         </button>
-        <button id="nextBtn" class="bg-gray-700 text-white p-4 rounded-full shadow-lg hover:bg-gray-600 transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-7 h-7">
+
+        <!-- Indicadores de puntos -->
+        <div id="dotsContainer" class="hidden sm:flex items-center space-x-1.5 px-2">
+            <!-- Generado dinámicamente -->
+        </div>
+
+        <button id="nextBtn" class="bg-slate-800 text-white p-2.5 rounded-full hover:bg-indigo-600 transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed" title="Siguiente (Flecha Derecha / Espacio)">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
             </svg>
         </button>
     </div>
 
     <script>
+        // Datos interactivos del Ciclo Lean Startup (Slide 2)
+        const cycleData = {
+            ideas: {
+                badge: "Entregable 1 · Punto de Partida",
+                title: "💡 1. IDEAS (Hipótesis de Negocio)",
+                desc: "Toda innovación comienza con suposiciones: creemos que cierto grupo de personas tiene un problema y que nuestra propuesta les dará valor. En Lean Startup, una idea no es un hecho: es una <strong>hipótesis por comprobar</strong>.",
+                question: "\"¿Cuál es el supuesto más arriesgado de nuestra idea que, si resulta falso, haría fracasar todo el proyecto?\""
+            },
+            construir: {
+                badge: "Fase de Acción 1 · Ejecución Ágil",
+                title: "🔨 2. CONSTRUIR (El Experimento)",
+                desc: "Transforma tu hipótesis más riesgosa en un <strong>Producto Mínimo Viable (MVP)</strong> con la menor inversión de tiempo y esfuerzo posible. El objetivo no es perfeccionar el código, sino habilitar el aprendizaje.",
+                question: "\"¿Cuál es la versión más pequeña que podemos poner hoy frente a un usuario real para comprobar si le importa?\""
+            },
+            mvp: {
+                badge: "Entregable 2 · Vehículo de Validación",
+                title: "🚀 3. PRODUCTO (MVP en manos reales)",
+                desc: "Es el artefacto concreto (un video como en Dropbox, una página web sencilla como en Airbnb o un servicio manual como en Zappos) con el que el usuario interactúa de verdad.",
+                question: "\"¿El usuario entiende qué resuelve nuestro MVP en menos de 10 segundos sin que tengamos que explicárselo?\""
+            },
+            medir: {
+                badge: "Fase de Acción 2 · Contabilidad de la Innovación",
+                title: "📏 4. MEDIR (Comportamiento Real)",
+                desc: "Observamos qué hacen realmente las personas frente al MVP. No medimos 'me gusta' ni cumplidos amables (métricas vanidosas), sino <strong>tasas de conversión, uso, retención o pagos reales</strong>.",
+                question: "\"¿Cuántos usuarios pasaron del 'qué buena idea' a realizar la acción clave o comprometerse?\""
+            },
+            datos: {
+                badge: "Entregable 3 · Evidencia Empírica",
+                title: "📊 5. DATOS (Cualitativos y Cuantitativos)",
+                desc: "Combinamos los números (cuántos hicieron clic o compraron) con la conversación directa (por qué algunos dudaron o qué obstáculo encontraron al usar el prototipo).",
+                question: "\"¿Qué patrón se repite en las objeciones o en el entusiasmo de los primeros usuarios?\""
+            },
+            aprender: {
+                badge: "Fase de Acción 3 · Decisión Estratégica",
+                title: "🧠 6. APRENDER (¿Perseverar o Pivotar?)",
+                desc: "Con evidencia real sobre la mesa tomamos la decisión clave: <strong>Perseverar</strong> (si la hipótesis se validó) o <strong>Pivotar</strong> (cambiar de segmento, de canal o recortar funciones como hizo Instagram).",
+                question: "\"Con lo que aprendimos hoy, ¿mantenemos el rumbo o ajustamos la estrategia antes de gastar más recursos?\""
+            }
+        };
+
+        window.selectCyclePhase = (key) => {
+            const item = cycleData[key];
+            if (!item) return;
+            document.getElementById('cycleBadge').textContent = item.badge;
+            document.getElementById('cycleTitle').innerHTML = item.title;
+            document.getElementById('cycleDesc').innerHTML = item.desc;
+            document.getElementById('cycleQuestion').textContent = item.question;
+        };
+
+        // Alternar pestañas en los 6 Casos Reales (Slides 7-12)
+        window.switchCaseTab = (company, tab) => {
+            const anatomyDiv = document.getElementById(`tab-${company}-anatomy`);
+            const storyDiv = document.getElementById(`tab-${company}-story`);
+            const btnAnatomy = document.getElementById(`btn-${company}-anatomy`);
+            const btnStory = document.getElementById(`btn-${company}-story`);
+
+            if (tab === 'anatomy') {
+                anatomyDiv.classList.remove('hidden');
+                storyDiv.classList.add('hidden');
+                btnAnatomy.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition";
+                btnStory.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition";
+            } else {
+                anatomyDiv.classList.add('hidden');
+                storyDiv.classList.remove('hidden');
+                btnStory.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition";
+                btnAnatomy.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition";
+            }
+        };
+
+        // Mini-Quiz Interactivo (Slide 14)
+        const quizExplanations = {
+            1: "¡Exacto! SÍ es un MVP (Tipo Conserje): valida si hay clientes dispuestos a pagar por el menú sin invertir primero en alquilar local ni equipos industriales.",
+            2: "¡Correcto! NO es un MVP: programar un login perfecto sin resolver el problema central (encontrar parqueadero) es construir una 'rueda suelta' que no entrega valor ni aprendizaje.",
+            3: "¡Muy bien! SÍ es un MVP (Puerta Falsa + Mago de Oz): mide intención real de pago a un precio concreto y entrega el servicio manualmente en la primera iteración.",
+            4: "¡Exacto! NO es un MVP: una encuesta de opinión a amigos solo recoge 'cumplidos amables', no valida comportamiento real ni disposición de uso."
+        };
+
+        window.answerQuiz = (id, userChoseYes, correctIsYes) => {
+            const ansBox = document.getElementById(`quiz-ans-${id}`);
+            const isRight = (userChoseYes === correctIsYes);
+            ansBox.classList.remove('hidden');
+            if (isRight) {
+                ansBox.className = "mt-2 p-2.5 rounded-lg text-xs bg-emerald-950/80 border border-emerald-500/50 text-emerald-200";
+                ansBox.innerHTML = `<strong>🎯 ¡Respuesta acertada!</strong> ${quizExplanations[id]}`;
+            } else {
+                ansBox.className = "mt-2 p-2.5 rounded-lg text-xs bg-amber-950/80 border border-amber-500/50 text-amber-200";
+                ansBox.innerHTML = `<strong>💡 Ojo con la trampa:</strong> ${quizExplanations[id]}`;
+            }
+        };
+
+        window.resetQuiz = () => {
+            [1, 2, 3, 4].forEach(id => {
+                const ansBox = document.getElementById(`quiz-ans-${id}`);
+                if (ansBox) ansBox.classList.add('hidden');
+            });
+        };
+
+        // Pestañas del Taller y Plantilla Entregable de MVP (Slide 15)
+        window.switchWorkshopTab = (tab) => {
+            const phasesDiv = document.getElementById('ws-tab-phases');
+            const builderDiv = document.getElementById('ws-tab-builder');
+            const btnPhases = document.getElementById('btn-ws-phases');
+            const btnBuilder = document.getElementById('btn-ws-builder');
+
+            if (tab === 'phases') {
+                phasesDiv.classList.remove('hidden');
+                builderDiv.classList.add('hidden');
+                btnPhases.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition";
+                btnBuilder.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition";
+            } else {
+                phasesDiv.classList.add('hidden');
+                builderDiv.classList.remove('hidden');
+                btnBuilder.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition";
+                btnPhases.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition";
+                updateHypothesisPreview();
+            }
+        };
+
+        const hypothesisPresets = {
+            freelance: {
+                project: "PayLink Freelance",
+                members: "Ana María Gómez, Carlos Andrés Ríos, Valentina López",
+                target: "los diseñadores gráficos freelance",
+                problem: "sufren demoras de hasta 30 días en recibir sus pagos",
+                cause: "los clientes pequeños no usan métodos de pago digitales integrados",
+                type: "MVP Mago de Oz (Simulado detrás de escena)",
+                mvp: "un link de cobro por WhatsApp que libera los diseños automáticamente al subir el comprobante",
+                feedback: "Les gustó la entrega inmediata del archivo, pero pidieron agregar botón de Nequi/Daviplata visible en el primer paso.",
+                decision: "Iterar (Mejorar el prototipo con los ajustes sugeridos)"
+            },
+            cafeteria: {
+                project: "CaféExprés Comfamiliar",
+                members: "Juan Camilo Pérez, Sofía Martínez, Mateo Cardona",
+                target: "los estudiantes universitarios de jornada nocturna",
+                problem: "se quedan sin cenar en el descanso de las 7:30 p.m.",
+                cause: "la fila de la cafetería toma 20 minutos de los 25 disponibles",
+                type: "MVP Conserje (Servicio manual personalizado)",
+                mvp: "un formulario de pedido anticipado por WhatsApp antes de las 7:00 p.m. con entrega en mesa exprés",
+                feedback: "8 de cada 10 encuestados hicieron pedido real en la prueba; sugieren incluir combos de precio fijo para agilizar el cambio.",
+                decision: "Perseverar (Hipótesis validada con éxito)"
+            },
+            transporte: {
+                project: "UniRuta Segura",
+                members: "Laura Daniela Ortiz, Sebastián Mejía, Alejandro Toro",
+                target: "los estudiantes que viven en el sur de la ciudad",
+                problem: "gastan demasiado dinero y tiempo regresando a casa después de las 9:30 p.m.",
+                cause: "las rutas de transporte público disminuyen su frecuencia en la noche",
+                type: "Landing Page / Puerta Falsa (Smoke Test)",
+                mvp: "un cartel con código QR por ruta para emparejar manualmente cupos verificados entre compañeros de facultad",
+                feedback: "Los usuarios valoraron la seguridad de viajar con compañeros con carné institucional, pero pidieron definir tarifa fija antes de subir.",
+                decision: "Iterar (Mejorar el prototipo con los ajustes sugeridos)"
+            }
+        };
+
+        window.loadHypothesisPreset = (key) => {
+            const p = hypothesisPresets[key];
+            if (!p) return;
+            document.getElementById('mvpProjectName').value = p.project;
+            document.getElementById('mvpTeamMembers').value = p.members;
+            document.getElementById('hypTarget').value = p.target;
+            document.getElementById('hypProblem').value = p.problem;
+            document.getElementById('hypCause').value = p.cause;
+            document.getElementById('mvpTypeSelect').value = p.type;
+            document.getElementById('hypMvp').value = p.mvp;
+            document.getElementById('mvpFeedback').value = p.feedback;
+            document.getElementById('mvpDecision').value = p.decision;
+            updateHypothesisPreview();
+        };
+
+        window.clearMvpTemplate = () => {
+            document.getElementById('mvpProjectName').value = "";
+            document.getElementById('mvpTeamMembers').value = "";
+            document.getElementById('hypTarget').value = "";
+            document.getElementById('hypProblem').value = "";
+            document.getElementById('hypCause').value = "";
+            document.getElementById('hypMvp').value = "";
+            document.getElementById('mvpFeedback').value = "";
+            document.getElementById('mvpProjectName').focus();
+            updateHypothesisPreview();
+        };
+
+        window.updateHypothesisPreview = () => {
+            const project = document.getElementById('mvpProjectName').value.trim() || "[Nombre del Proyecto]";
+            const members = document.getElementById('mvpTeamMembers').value.trim() || "[Integrantes del Equipo]";
+            const target = document.getElementById('hypTarget').value.trim() || "[Público Objetivo]";
+            const problem = document.getElementById('hypProblem').value.trim() || "[Problema / Dolor]";
+            const cause = document.getElementById('hypCause').value.trim() || "[Causa Raíz]";
+            const mvp = document.getElementById('hypMvp').value.trim() || "[Prototipo MVP]";
+
+            document.getElementById('previewHeaderBadge').textContent = `Proyecto: ${project} · Equipo: ${members}`;
+            document.getElementById('hypOutput').innerHTML = `
+                "Creemos que <strong class="text-indigo-300 underline decoration-indigo-500/50">${target}</strong> tienen el problema de que <strong class="text-rose-300 underline decoration-rose-500/50">${problem}</strong> debido a que <strong class="text-amber-300 underline decoration-amber-500/50">${cause}</strong>. Lo validaremos hoy mediante <strong class="text-emerald-300 underline decoration-emerald-500/50">${mvp}</strong>."
+            `;
+        };
+
+        // Exportación de la Plantilla a PDF para Entrega Académica
+        window.exportMvpPdf = () => {
+            const project = document.getElementById('mvpProjectName').value.trim() || "Proyecto Sin Nombre";
+            const members = document.getElementById('mvpTeamMembers').value.trim() || "Sin participantes registrados";
+            const target = document.getElementById('hypTarget').value.trim() || "No especificado";
+            const problem = document.getElementById('hypProblem').value.trim() || "No especificado";
+            const cause = document.getElementById('hypCause').value.trim() || "No especificado";
+            const mvpType = document.getElementById('mvpTypeSelect').value;
+            const mvpDesc = document.getElementById('hypMvp').value.trim() || "No especificado";
+            const feedback = document.getElementById('mvpFeedback').value.trim() || "Pendiente de registrar en la sesión de prueba";
+            const decision = document.getElementById('mvpDecision').value;
+            const fecha = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+            const fullHypothesis = `"Creemos que ${target} tienen el problema de que ${problem} debido a que ${cause}."`;
+
+            // Si jsPDF está cargado, genera y descarga el PDF vectorial directamente
+            if (window.jspdf && window.jspdf.jsPDF) {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+                // Encabezado Institucional
+                doc.setFillColor(15, 23, 42);
+                doc.rect(0, 0, 210, 38, 'F');
+                doc.setFillColor(99, 102, 241);
+                doc.rect(0, 38, 210, 2.5, 'F');
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(16);
+                doc.text('FUNDACION UNIVERSITARIA COMFAMILIAR', 15, 16);
+
+                doc.setFontSize(11);
+                doc.setTextColor(165, 180, 252);
+                doc.text('Innovacion Con Clase | Entregable de Taller: De la Idea al MVP', 15, 24);
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(9.5);
+                doc.setTextColor(203, 213, 225);
+                doc.text(`Docente: Wilson Pareja   |   Fecha de entrega: ${fecha}`, 15, 32);
+
+                let y = 50;
+
+                // Caja de Datos del Proyecto y Participantes
+                doc.setFillColor(241, 245, 249);
+                doc.setDrawColor(203, 213, 225);
+                doc.roundedRect(15, y, 180, 28, 3, 3, 'FD');
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.setTextColor(79, 70, 229);
+                doc.text('DATOS DEL PROYECTO Y EQUIPO EMPRENDEDOR', 20, y + 8);
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.setTextColor(15, 23, 42);
+                doc.text('Nombre del Proyecto:', 20, y + 16);
+                doc.setFont('helvetica', 'normal');
+                doc.text(doc.splitTextToSize(project, 130)[0], 60, y + 16);
+
+                doc.setFont('helvetica', 'bold');
+                doc.text('Participantes:', 20, y + 23);
+                doc.setFont('helvetica', 'normal');
+                const membersLines = doc.splitTextToSize(members, 140);
+                doc.text(membersLines[0] + (membersLines[1] ? ' ' + membersLines[1] : ''), 48, y + 23);
+
+                y += 36;
+
+                // Helper para secciones
+                const drawSection = (badgeTitle, accentRGB, items) => {
+                    doc.setFillColor(accentRGB[0], accentRGB[1], accentRGB[2]);
+                    doc.roundedRect(15, y, 180, 8, 2, 2, 'F');
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(10);
+                    doc.setTextColor(255, 255, 255);
+                    doc.text(badgeTitle, 20, y + 5.5);
+                    y += 12;
+
+                    items.forEach(item => {
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(9.5);
+                        doc.setTextColor(30, 41, 59);
+                        doc.text(item.label, 17, y);
+                        y += 5;
+
+                        doc.setFont('helvetica', item.italic ? 'italic' : 'normal');
+                        doc.setFontSize(9.5);
+                        doc.setTextColor(51, 65, 85);
+                        const lines = doc.splitTextToSize(item.value, 174);
+                        doc.text(lines, 17, y);
+                        y += (lines.length * 4.8) + 4;
+                    });
+                    y += 2;
+                };
+
+                // Fase 1
+                drawSection('FASE 1: LA HIPOTESIS DEL PROBLEMA', [79, 70, 229], [
+                    { label: 'Declaracion Oficial de la Hipotesis:', value: fullHypothesis, italic: true },
+                    { label: '1. Publico Objetivo (Early Adopters):', value: target },
+                    { label: '2. Problema o Dolor Principal:', value: problem },
+                    { label: '3. Causa Raiz / Obstaculo Actual:', value: cause }
+                ]);
+
+                // Fase 2
+                drawSection('FASE 2: PROTOTIPO MVP DE BAJA FIDELIDAD ("PROBAR, NO CONSTRUIR")', [124, 58, 237], [
+                    { label: 'Tipo de MVP Seleccionado:', value: mvpType },
+                    { label: 'Descripcion del Experimento y Materiales Utilizados:', value: mvpDesc }
+                ]);
+
+                // Fase 3
+                drawSection('FASE 3: SESION DE PRUEBA Y APRENDIZAJE VALIDADO', [16, 185, 129], [
+                    { label: 'Retroalimentacion Recibida del Grupo Evaluador:', value: feedback },
+                    { label: 'Decision Estrategica del Equipo (Ciclo Construir-Medir-Aprender):', value: decision }
+                ]);
+
+                // Pie de página
+                doc.setDrawColor(203, 213, 225);
+                doc.line(15, 280, 195, 280);
+                doc.setFont('helvetica', 'italic');
+                doc.setFontSize(8.5);
+                doc.setTextColor(100, 116, 139);
+                doc.text('Documento generado desde la plataforma interactiva "Innovacion Con Clase" - Docente Wilson Pareja', 105, 286, { align: 'center' });
+
+                const safeFileName = project.replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 35) || 'Proyecto';
+                doc.save(`Entregable_MVP_${safeFileName}.pdf`);
+                return;
+            }
+
+            // Respaldo offline mediante ventana de impresión nativa del navegador
+            const printWin = window.open('', '_blank');
+            if (printWin) {
+                printWin.document.write(`
+                    <html><head><title>Entregable MVP - ${project}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 30px; color: #0f172a; line-height: 1.5; }
+                        .header { background: #0f172a; color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+                        .box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 14px; background: #f8fafc; }
+                        h3 { margin-top: 0; color: #4f46e5; }
+                    </style></head><body>
+                    <div class="header">
+                        <h2>FUNDACIÓN UNIVERSITARIA COMFAMILIAR</h2>
+                        <p>Innovación Con Clase · Docente: Wilson Pareja · Fecha: ${fecha}</p>
+                    </div>
+                    <div class="box">
+                        <h3>Datos del Equipo</h3>
+                        <p><strong>Nombre del Proyecto:</strong> ${project}</p>
+                        <p><strong>Participantes:</strong> ${members}</p>
+                    </div>
+                    <div class="box">
+                        <h3>Fase 1: La Hipótesis del Problema</h3>
+                        <p><em>${fullHypothesis}</em></p>
+                        <p><strong>Público Objetivo:</strong> ${target} | <strong>Dolor:</strong> ${problem} | <strong>Causa:</strong> ${cause}</p>
+                    </div>
+                    <div class="box">
+                        <h3>Fase 2: Prototipo MVP de Baja Fidelidad</h3>
+                        <p><strong>Tipo de MVP:</strong> ${mvpType}</p>
+                        <p><strong>Descripción del Experimento:</strong> ${mvpDesc}</p>
+                    </div>
+                    <div class="box">
+                        <h3>Fase 3: Sesión de Prueba y Retroalimentación</h3>
+                        <p><strong>Aprendizaje Validado:</strong> ${feedback}</p>
+                        <p><strong>Decisión del Equipo:</strong> ${decision}</p>
+                    </div>
+                    <script>window.onload = () => { window.print(); }<\/script>
+                    </body></html>
+                `);
+                printWin.document.close();
+            }
+        };
+
+        // Pantalla completa
+        window.toggleFullScreen = () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        };
+
+        // Lógica principal de navegación de diapositivas
         document.addEventListener('DOMContentLoaded', () => {
             const slidesContainer = document.getElementById('slides-container');
             const allSlides = Array.from(document.querySelectorAll('.slide'));
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
             const progressBar = document.getElementById('progressBar');
+            const slideCounter = document.getElementById('slideCounter');
+            const dotsContainer = document.getElementById('dotsContainer');
+            const indexGrid = document.getElementById('indexGrid');
+            const indexModal = document.getElementById('indexModal');
             let currentSlideIndex = 0;
 
-            const slideObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    } else {
-                        entry.target.classList.remove('active');
-                    }
-                });
-            }, { threshold: 0.5 });
+            // Crear puntos de navegación e índice modal
+            allSlides.forEach((slide, idx) => {
+                const dot = document.createElement('button');
+                dot.className = "w-2 h-2 rounded-full transition-all duration-300 bg-slate-600 hover:bg-indigo-400";
+                dot.title = slide.getAttribute('data-title') || `Diapositiva ${idx + 1}`;
+                dot.addEventListener('click', () => navigateTo(idx));
+                dotsContainer.appendChild(dot);
 
-            allSlides.forEach(slide => {
-                slideObserver.observe(slide);
+                const indexCard = document.createElement('button');
+                indexCard.className = "text-left p-3 rounded-xl border border-slate-800 bg-slate-950/70 hover:border-indigo-500/60 hover:bg-indigo-950/30 transition flex items-center justify-between";
+                indexCard.innerHTML = `
+                    <span class="text-xs font-semibold text-slate-200 truncate pr-2">${slide.getAttribute('data-title') || `Slide ${idx + 1}`}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-indigo-400">#${idx + 1}</span>
+                `;
+                indexCard.addEventListener('click', () => {
+                    navigateTo(idx);
+                    toggleIndexModal();
+                });
+                indexGrid.appendChild(indexCard);
             });
+
+            window.toggleIndexModal = () => {
+                if (indexModal.classList.contains('hidden')) {
+                    indexModal.classList.remove('hidden');
+                    indexModal.classList.add('flex');
+                } else {
+                    indexModal.classList.add('hidden');
+                    indexModal.classList.remove('flex');
+                }
+            };
 
             function updatePresentation() {
                 slidesContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
-                updateButtons();
-                updateProgressBar();
-            }
-            
-            function updateButtons() {
+                allSlides.forEach((slide, idx) => {
+                    if (idx === currentSlideIndex) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
                 prevBtn.disabled = currentSlideIndex === 0;
                 nextBtn.disabled = currentSlideIndex === allSlides.length - 1;
-            }
-            
-            function updateProgressBar() {
                 const progress = (currentSlideIndex / (allSlides.length - 1)) * 100;
                 progressBar.style.width = `${progress}%`;
+                slideCounter.textContent = `${currentSlideIndex + 1} / ${allSlides.length}`;
+
+                // Actualizar puntos inferiores
+                Array.from(dotsContainer.children).forEach((dot, idx) => {
+                    if (idx === currentSlideIndex) {
+                        dot.className = "w-6 h-2 rounded-full transition-all duration-300 bg-indigo-500";
+                    } else {
+                        dot.className = "w-2 h-2 rounded-full transition-all duration-300 bg-slate-600 hover:bg-indigo-400";
+                    }
+                });
             }
 
-            function navigateTo(index) {
+            window.navigateTo = (index) => {
                 if (index >= 0 && index < allSlides.length) {
                     currentSlideIndex = index;
                     updatePresentation();
                 }
-            }
-
-            // Función para alternar el contenido colapsable
-            window.toggleCollapsible = (id) => {
-                const content = document.getElementById(id);
-                content.classList.toggle('expanded');
             };
 
-            // Navegación con los botones
-            prevBtn.addEventListener('click', () => {
-                if (currentSlideIndex > 0) {
-                    navigateTo(currentSlideIndex - 1);
-                }
-            });
+            prevBtn.addEventListener('click', () => navigateTo(currentSlideIndex - 1));
+            nextBtn.addEventListener('click', () => navigateTo(currentSlideIndex + 1));
 
-            nextBtn.addEventListener('click', () => {
-                if (currentSlideIndex < allSlides.length - 1) {
-                    navigateTo(currentSlideIndex + 1);
-                }
-            });
-
-            // Navegación con las teclas
             document.addEventListener('keydown', (e) => {
+                // Evitar que las teclas cambien de diapositiva cuando el docente escribe en el Constructor de Hipótesis
+                if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+                    return;
+                }
                 if (e.key === 'ArrowRight' || e.key === ' ') {
+                    e.preventDefault();
                     navigateTo(currentSlideIndex + 1);
                 } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
                     navigateTo(currentSlideIndex - 1);
+                } else if (e.key.toLowerCase() === 'f') {
+                    e.preventDefault();
+                    toggleFullScreen();
+                } else if (e.key.toLowerCase() === 'c') {
+                    e.preventDefault();
+                    navigateTo(5);
+                } else if (e.key.toLowerCase() === 'm') {
+                    e.preventDefault();
+                    toggleIndexModal();
+                } else if (e.key === 'Escape' && !indexModal.classList.contains('hidden')) {
+                    toggleIndexModal();
                 }
             });
 
-            // Inicializar la presentación en la carga
+            // Inicializar vista de hipótesis y primera diapositiva
+            updateHypothesisPreview();
             navigateTo(0);
         });
     </script>
